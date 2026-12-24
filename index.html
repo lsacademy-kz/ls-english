@@ -53,6 +53,41 @@
     .brand-sub { font-size: 12px; color: var(--muted); }
     .links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; }
     .links a { color: #e2e8f0; text-decoration: none; cursor: pointer; font-weight: 600; }
+        .dd { position: relative; display: inline-flex; align-items: center; }
+    .dd-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 245px;
+      padding: 6px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 40;
+    }
+    .dd.open .dd-menu { display: flex; }
+    .dd-menu button {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: transparent;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .dd-menu button:hover {
+      background: rgba(245, 200, 91, 0.14);
+      color: var(--gold);
+    }
+
     .sublinks {
       display: flex;
       justify-content: center;
