@@ -263,7 +263,66 @@
       display: none;
     }
     .prog-card.active .prog-check { display: block; }
-    #appView { display: none; padding-top: 16px; }
+        .faq-sec {
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    .faq-title {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .faq-item[open] {
+      border-color: rgba(245, 200, 91, 0.5);
+    }
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item[open] summary { color: var(--gold); }
+    .faq-item summary::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      flex: 0 0 auto;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-body {
+      padding: 0 18px 16px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+    .faq-body p { margin: 0 0 10px; }
+    .faq-body p:last-child { margin-bottom: 0; }
+    body.in-app #faqSec { display: none; }
+#appView { display: none; padding-top: 16px; }
     body.in-app #heroView, body.in-app #subLinks, body.in-app #progBar { display: none; }
     body.in-app #appView { display: block; }
     .app-grid { display: grid; grid-template-columns: 350px minmax(0, 1fr); gap: 18px; align-items: start; }
@@ -393,7 +452,11 @@
       <div class="prog-grid" id="progGrid"></div>
     </section>
 
-    <section id="appView">
+       <section id="faqSec" class="faq-sec">
+      <h2 class="faq-title" id="faqTitle"></h2>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+ <section id="appView">
       <div class="app-grid">
         <div class="card">
           <div class="info-line" id="studentBadge"></div>
@@ -481,7 +544,29 @@
         tRole: "Академический руководитель",
         progTitle: "Выберите программу",
         progs: ["Английский для взрослых", "Английский для подростков", "Английский для детей", "Подготовка к IELTS"],
-        outEmpty: "Выберите уровень, тему и нажмите «Сгенерировать урок».",
+               faqTitle: "Вопросы и ответы",
+        faqs: [
+          [
+            "С чего начать обучение?",
+            [
+              "Начните с бесплатной диагностики. Обсудим вашу цель, определим уровень и подберём программу индивидуальных онлайн-занятий."
+            ]
+          ],
+          [
+            "Как определить мой уровень?",
+            [
+              "Пройдите диагностику перед началом обучения. Она поможет определить текущий уровень и подобрать подходящую программу. Если вы уже изучали английский, расскажите об этом при обращении в школу."
+            ]
+          ],
+          [
+            "Что делать, если прогресс не соответствует ожиданиям?",
+            [
+              "Обсудите трудности с преподавателем и школой: разберём, какие темы требуют дополнительной работы.",
+              "В договоре предусмотрено: компания не несёт ответственности за отсутствие или недостаточный прогресс при надлежащем оказании услуг. Отсутствие желаемого результата не считается ненадлежащим исполнением обязательств, за исключением случаев, когда ученик посещал не менее 90% занятий, своевременно и в полном объёме выполнял все домашние задания и проходил каждый предусмотренный программой промежуточный контроль с результатом не ниже 70%."
+            ]
+          ]
+        ],
+ outEmpty: "Выберите уровень, тему и нажмите «Сгенерировать урок».",
         wait: "ИИ готовит ответ..."
       },
       kk: {
@@ -504,7 +589,29 @@
         tRole: "Академиялық жетекші",
         progTitle: "Бағдарламаны таңдаңыз",
         progs: ["Ересектерге арналған ағылшын", "Жасөспірімдерге арналған ағылшын", "Балаларға арналған ағылшын", "IELTS-ке дайындық"],
-        outEmpty: "Деңгей мен тақырыпты таңдап, сабақты бастаңыз.",
+               faqTitle: "Сұрақ-жауап",
+        faqs: [
+          [
+            "Оқуды неден бастау керек?",
+            [
+              "Тегін диагностикадан бастаңыз. Мақсатыңызды талқылап, деңгейіңізді анықтаймыз және жеке онлайн-сабақтар бағдарламасын таңдаймыз."
+            ]
+          ],
+          [
+            "Менің деңгейімді қалай анықтауға болады?",
+            [
+              "Оқуды бастамас бұрын диагностикадан өтіңіз. Ол қазіргі деңгейіңізді анықтап, лайықты бағдарламаны таңдауға көмектеседі. Егер ағылшын тілін бұрын оқыған болсаңыз, мектепке хабарласқанда бұл туралы айтыңыз."
+            ]
+          ],
+          [
+            "Егер прогресс күткендей болмаса, не істеу керек?",
+            [
+              "Қиындықтарды мұғаліммен және мектеппен талқылаңыз: қай тақырыптарға қосымша жұмыс керек екенін бірге қарастырамыз.",
+              "Шартта көзделген: қызметтер тиісті деңгейде көрсетілген жағдайда компания прогрестің болмауына немесе жеткіліксіз болуына жауапты емес. Қалаған нәтиженің болмауы міндеттемелерді тиісінше орындамау болып саналмайды, тек оқушы сабақтардың кемінде 90%-ына қатысып, барлық үй тапсырмаларын уақытылы әрі толық орындаған және бағдарламада қарастырылған әрбір аралық бақылаудан кемінде 70% нәтижемен өткен жағдайларды қоспағанда."
+            ]
+          ]
+        ],
+ outEmpty: "Деңгей мен тақырыпты таңдап, сабақты бастаңыз.",
         wait: "ЖИ жауап дайындап жатыр..."
       }
     };
@@ -579,7 +686,19 @@
         };
       });
 
-      $("subLinks").innerHTML = c.subnav.map(x => `<a href="${WA}" target="_blank" rel="noopener noreferrer">${x}</a>`).join("");
+           $("subLinks").innerHTML = c.subnav.map((x, idx) =>
+        idx === c.subnav.length - 1
+          ? `<a href="#faqSec">${x}</a>`
+          : `<a href="${WA}" target="_blank" rel="noopener noreferrer">${x}</a>`
+      ).join("");
+      $("faqTitle").textContent = c.faqTitle;
+      $("faqList").innerHTML = c.faqs.map((item, idx) =>
+        `<details class="faq-item"${idx === 0 ? " open" : ""}>` +
+          `<summary>${item.at(0)}</summary>` +
+          `<div class="faq-body">${item.at(1).map(p => `<p>${p}</p>`).join("")}</div>` +
+        `</details>`
+      ).join("");
+
       $("btnPickTop").textContent = c.pickTop;
       $("btnTestTop").textContent = c.testTop;
       $("btnLogin").textContent = c.login;
