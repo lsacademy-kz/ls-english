@@ -27,32 +27,43 @@
       color: var(--text);
       font-family: system-ui, -apple-system, sans-serif;
     }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 24px 48px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 24px 48px; }
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      padding-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
     }
     .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
     .logo {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 13px;
       background: var(--blue);
       color: #fff;
       font-weight: 900;
-      font-size: 19px;
+      font-size: 18px;
       display: grid;
       place-items: center;
     }
-    .brand-name { font-size: 19px; font-weight: 800; line-height: 1.15; }
-    .brand-sub { font-size: 12.5px; color: var(--muted); }
+    .brand-name { font-size: 18px; font-weight: 800; line-height: 1.15; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
     .links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; }
-    .links a { color: #cbd5e1; text-decoration: none; cursor: pointer; }
-    .right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .links a { color: #e2e8f0; text-decoration: none; cursor: pointer; font-weight: 600; }
+    .sublinks {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 12px 0 8px;
+      font-size: 12.5px;
+    }
+    .sublinks a { color: var(--muted); text-decoration: none; cursor: pointer; }
+    .sublinks a:hover, .links a:hover { color: var(--gold); }
+    .right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pills {
       display: inline-flex;
       gap: 4px;
@@ -64,7 +75,7 @@
     .pills button {
       border: 0;
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 6px 13px;
       font-size: 12.5px;
       font-weight: 700;
       background: transparent;
@@ -81,40 +92,40 @@
       cursor: pointer;
       font-family: inherit;
     }
+    .btn-sm { padding: 8px 15px; font-size: 12.5px; }
     .btn-gold { background: var(--gold); color: #0b1426; }
     .btn-dark { background: var(--card); color: var(--text); border: 1px solid var(--line); }
-    .btn-ghost { background: transparent; color: #cbd5e1; padding: 8px 12px; }
     .hero {
       display: grid;
       grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
       align-items: center;
       gap: 36px;
-      min-height: calc(100vh - 120px);
+      min-height: calc(100vh - 150px);
+      padding-top: 12px;
     }
     .hero-left { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-    .title { margin: 0; font-size: clamp(34px, 4.5vw, 54px); line-height: 1.08; font-weight: 900; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .title { margin: 0; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.08; font-weight: 900; }
     .title span { display: block; color: var(--gold); }
     .sub { margin: 0; font-size: 15px; line-height: 1.55; color: #cbd5e1; max-width: 520px; }
-    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 480px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 500px; }
     .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
-    .stat b { display: block; font-size: 20px; color: var(--gold); }
+    .stat b { display: block; font-size: 19px; color: var(--gold); }
     .stat span { font-size: 12px; color: var(--muted); }
     .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
-    .ielts-box {
-      display: none;
-      width: 100%;
-      max-width: 500px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--card);
-      border: 1px solid rgba(245, 200, 91, 0.42);
-      font-size: 12.5px;
-      color: #cbd5e1;
-    }
-    .ielts-box.open { display: block; }
-    .hero-right { position: relative; display: flex; justify-content: flex-end; }
+    .hero-right { position: relative; display: flex; justify-content: flex-end; min-height: 420px; }
     .photo-frame {
-      width: 88%;
+      width: 86%;
       height: 420px;
       border-radius: 22px;
       overflow: hidden;
@@ -131,6 +142,19 @@
       transform-origin: center top;
       display: block;
     }
+    .mini-card {
+      position: absolute;
+      left: 0;
+      bottom: 24px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid rgba(245, 200, 91, 0.4);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      transform: rotate(-3deg);
+    }
+    .mini-card b { display: block; font-size: 11px; color: var(--gold); margin-bottom: 4px; }
+    .mini-card span { font-size: 13px; font-weight: 700; color: var(--text); }
     .namecard {
       position: absolute;
       right: 18px;
@@ -142,8 +166,8 @@
     }
     .namecard b { display: block; font-size: 13.5px; color: var(--gold); }
     .namecard span { font-size: 11.5px; color: #cbd5e1; }
-    #appView { display: none; }
-    body.in-app #heroView { display: none; }
+    #appView { display: none; padding-top: 16px; }
+    body.in-app #heroView, body.in-app #subLinks { display: none; }
     body.in-app #appView { display: block; }
     .app-grid { display: grid; grid-template-columns: 350px minmax(0, 1fr); gap: 18px; align-items: start; }
     .card {
@@ -209,6 +233,7 @@
     @media (max-width: 880px) {
       .hero, .app-grid { grid-template-columns: 1fr; }
       .photo-frame { width: 100%; height: 340px; }
+      .mini-card { display: none; }
     }
   </style>
 </head>
@@ -224,38 +249,40 @@
       </a>
       <nav class="links" id="topLinks"></nav>
       <div class="right">
+        <button type="button" class="btn btn-gold btn-sm" id="btnPickTop"></button>
+        <button type="button" class="btn btn-dark btn-sm" id="btnTestTop"></button>
+        <button type="button" class="btn btn-dark btn-sm" id="btnLogin"></button>
         <div class="pills">
-          <button type="button" data-lang="ru" class="active">Рус</button>
-          <button type="button" data-lang="kk">Қаз</button>
+          <button type="button" data-lang="ru" class="active">RU</button>
+          <button type="button" data-lang="kk">KZ</button>
         </div>
-        <button type="button" class="btn btn-ghost" id="btnLogin">Войти</button>
-        <button type="button" class="btn btn-dark" id="btnBack" style="display:none">← На главную</button>
+        <button type="button" class="btn btn-dark btn-sm" id="btnBack" style="display:none"></button>
       </div>
     </header>
+    <nav class="sublinks" id="subLinks"></nav>
 
     <section id="heroView" class="hero">
       <div class="hero-left">
-        <div class="pills">
-          <button type="button" data-track="en" class="active" id="tabEn">Английский 365</button>
-          <button type="button" data-track="ielts" id="tabIelts">IELTS</button>
-        </div>
-        <div class="ielts-box" id="ieltsBox"></div>
+        <div class="badge" id="heroBadge"></div>
         <h1 class="title" id="heroTitle"></h1>
         <p class="sub" id="heroSub"></p>
         <div class="stats" id="heroStats"></div>
         <div class="ctas">
-          <button type="button" class="btn btn-gold" id="btnStart"></button>
-          <button type="button" class="btn btn-gold" id="btnTrial"></button>
-          <button type="button" class="btn btn-dark" id="btnBook"></button>
+          <button type="button" class="btn btn-gold" id="btnApply"></button>
+          <button type="button" class="btn btn-dark" id="btnProgram"></button>
         </div>
       </div>
       <div class="hero-right">
         <div class="photo-frame">
-          <img src="teacher.jpg" alt="Lyazzat Serikbayevna">
+          <img src="teacher.jpg" alt="LS Academy">
+        </div>
+        <div class="mini-card">
+          <b>LS ACADEMY</b>
+          <span id="miniCap"></span>
         </div>
         <div class="namecard">
-          <b>Lyazzat Serikbayevna</b>
-          <span id="roleText">Основатель LS Academy</span>
+          <b id="teacherName"></b>
+          <span id="teacherRole"></span>
         </div>
       </div>
     </section>
@@ -268,16 +295,26 @@
             <div>
               <label for="level" id="lblLevel">Уровень</label>
               <select id="level">
-                <option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option>
+                <option>A1</option>
+                <option>A2</option>
+                <option>B1</option>
+                <option>B2</option>
+                <option>C1</option>
               </select>
             </div>
             <div>
               <label for="grade" id="lblGrade">Класс (3–11)</label>
               <select id="grade">
                 <option value="0">—</option>
-                <option value="3">3</option><option value="4">4</option><option value="5">5</option>
-                <option value="6">6</option><option value="7">7</option><option value="8">8</option>
-                <option value="9">9</option><option value="10">10</option><option value="11">11</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
               </select>
             </div>
           </div>
@@ -303,7 +340,7 @@
     <form class="modal" id="loginForm">
       <div class="modal-head">
         <h3 id="mTitle">Вход</h3>
-        <button type="button" class="btn btn-dark" id="mClose">×</button>
+        <button type="button" class="btn btn-dark btn-sm" id="mClose">×</button>
       </div>
       <div><label for="inLast" id="lblLast">Фамилия</label><input id="inLast"></div>
       <div><label for="inFirst" id="lblFirst">Имя</label><input id="inFirst"></div>
@@ -315,72 +352,95 @@
   </div>
 
   <script>
-    const API = "https://workers.dev";
-    const WA = "https://wa.me";
+    const API = "https://" + ["english-course", "aakauntov85", "workers", "dev"].join(".");
+    const WA = "https://" + ["wa", "me"].join(".") + "/77471794788";
     const T = {
       ru: {
-        nav: ["Курсы", "Уровни", "Контакты"],
+        nav: ["Английский язык", "Подготовка к IELTS", "Школьный курс 3–11"],
+        subnav: ["Программа обучения", "Онлайн-платформа", "Организация обучения", "Преподаватели", "Отзывы", "Стоимость", "Вопросы и ответы"],
+        pickTop: "Подобрать курс",
+        testTop: "Онлайн-тест",
         login: "Войти",
         back: "← На главную",
-        enTab: "Английский 365",
+        badge: "Онлайн-обучение",
         titleTop: "Английский онлайн",
         titleAccent: "в LS Academy",
-        sub: "Разговорная практика, словарь и грамматика на русском и казахском языках с ИИ-тренажёром.",
-        stats: [["365", "дней программы"], ["3–11", "классы и взрослые"], ["до 9.0", "шкала IELTS (C2)"]],
-        start: "Узнать свой уровень →",
-        trial: "Пробный урок",
-        book: "Записаться на урок →",
-        role: "Основатель LS Academy",
-        ielts: "Рекомендуемый старт: от B1 (оптимально B2). Максимум шкалы IELTS — 9.0 (C2).",
+        sub: "Индивидуальные уроки с преподавателем и ИИ на платформе LS Academy. Подберём программу под вашу цель и уровень.",
+        stats: [["365", "дней программы"], ["1 на 1", "с ИИ-учителем"], ["3–11", "классы и IELTS"]],
+        apply: "Оставить заявку",
+        program: "Подобрать программу",
+        mini: "Занятия в LS Academy",
+        tName: "Ляззат Серикбаевна",
+        tRole: "Академический руководитель",
         outEmpty: "Выберите уровень, тему и нажмите «Сгенерировать урок».",
         wait: "ИИ готовит ответ..."
       },
       kk: {
-        nav: ["Курстар", "Деңгейлер", "Байланыс"],
+        nav: ["Ағылшын тілі", "IELTS-ке дайындық", "Мектеп курсы 3–11"],
+        subnav: ["Оқу бағдарламасы", "Онлайн-платформа", "Оқуды ұйымдастыру", "Мұғалімдер", "Пікірлер", "Құны", "Сұрақ-жауап"],
+        pickTop: "Курс таңдау",
+        testTop: "Онлайн-тест",
         login: "Кіру",
         back: "← Басты бетке",
-        enTab: "Ағылшын 365",
+        badge: "Онлайн оқыту",
         titleTop: "Ағылшын тілі онлайн",
         titleAccent: "LS Academy-де",
-        sub: "ЖИ-тренажермен қазақ және орыс тілдерінде сөйлеу, сөздік және грамматика тәжірибесі.",
-        stats: [["365", "күн бағдарлама"], ["3–11", "сыныптар мен ересектер"], ["9.0 дейін", "IELTS шкаласы (C2)"]],
-        start: "Деңгейімді білу →",
-        trial: "Сынақ сабақ",
-        book: "Сабаққа жазылу →",
-        role: "LS Academy негізін қалаушы",
-        ielts: "Ұсынылатын бастау: B1-ден (оңтайлысы B2). IELTS максимумы — 9.0 (C2).",
+        sub: "LS Academy платформасында мұғаліммен және ЖИ-мен жеке сабақтар. Мақсатыңыз бен деңгейіңізге сай бағдарлама таңдаймыз.",
+        stats: [["365", "күн бағдарлама"], ["1-ге 1", "ЖИ-мұғаліммен"], ["3–11", "сыныптар мен IELTS"]],
+        apply: "Өтінім қалдыру",
+        program: "Бағдарлама таңдау",
+        mini: "LS Academy сабақтары",
+        tName: "Ляззат Серикбаевна",
+        tRole: "Академиялық жетекші",
         outEmpty: "Деңгей мен тақырыпты таңдап, сабақты бастаңыз.",
         wait: "ЖИ жауап дайындап жатыр..."
       }
     };
 
-    let lang = "ru", track = "en", lastTask = "";
+    let lang = "ru";
+    let lastTask = "";
     const $ = id => document.getElementById(id);
 
-    function renderUI() {
-      const c = T[lang];
-      $("topLinks").innerHTML = c.nav.map(x => `<a onclick="window.open('${WA}','_blank')">${x}</a>`).join("");
-      $("btnLogin").textContent = c.login;
-      $("btnBack").textContent = c.back;
-      $("tabEn").textContent = c.enTab;
-      $("heroTitle").innerHTML = `${c.titleTop} <span>${c.titleAccent}</span>`;
-      $("heroSub").textContent = c.sub;
-      $("heroStats").innerHTML = c.stats.map(s => `<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
-      $("btnStart").textContent = c.start;
-      $("btnTrial").textContent = c.trial;
-      $("btnBook").textContent = c.book;
-      $("roleText").textContent = c.role;
-      $("ieltsBox").textContent = c.ielts;
-      $("ieltsBox").classList.toggle("open", track === "ielts");
-      if (!lastTask) $("output").textContent = c.outEmpty;
-    }
-
-    function openApp() {
+    function openApp(presetLevel, presetTopic) {
+      if (presetLevel) $("level").value = presetLevel;
+      if (presetTopic) $("topic").value = presetTopic;
       document.body.classList.add("in-app");
       $("btnBack").style.display = "inline-block";
       const name = localStorage.getItem("ls_name") || "";
       const code = localStorage.getItem("course_code") || "";
       $("studentBadge").textContent = [name, code].filter(Boolean).join(" · ");
+    }
+
+    function renderUI() {
+      const c = T[lang];
+      $("topLinks").innerHTML = c.nav.map((x, i) => `<a data-nav="${i}">${x}</a>`).join("");
+      $("subLinks").innerHTML = c.subnav.map(x => `<a href="${WA}" target="_blank" rel="noopener noreferrer">${x}</a>`).join("");
+      $("topLinks").querySelectorAll("a").forEach(a => {
+        a.onclick = () => {
+          const i = Number(a.dataset.nav);
+          if (i === 1) openApp("B1", "IELTS Speaking Part 1");
+          else if (i === 2) {
+            $("grade").value = "5";
+            openApp("A2", "School English");
+          } else {
+            openApp("A1", "Present Simple");
+          }
+        };
+      });
+      $("btnPickTop").textContent = c.pickTop;
+      $("btnTestTop").textContent = c.testTop;
+      $("btnLogin").textContent = c.login;
+      $("btnBack").textContent = c.back;
+      $("heroBadge").textContent = c.badge;
+      $("heroTitle").innerHTML = `${c.titleTop} <span>${c.titleAccent}</span>`;
+      $("heroSub").textContent = c.sub;
+      $("heroStats").innerHTML = c.stats.map(s => `<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+      $("btnApply").textContent = c.apply;
+      $("btnProgram").textContent = c.program;
+      $("miniCap").textContent = c.mini;
+      $("teacherName").textContent = c.tName;
+      $("teacherRole").textContent = c.tRole;
+      if (!lastTask) $("output").textContent = c.outEmpty;
     }
 
     document.querySelectorAll("[data-lang]").forEach(b => {
@@ -390,39 +450,41 @@
         renderUI();
       };
     });
-    document.querySelectorAll("[data-track]").forEach(b => {
-      b.onclick = () => {
-        track = b.dataset.track;
-        document.querySelectorAll("[data-track]").forEach(x => x.classList.toggle("active", x === b));
-        if (track === "ielts" && ($("level").value === "A1" || $("level").value === "A2")) $("level").value = "B1";
-        renderUI();
-      };
-    });
 
     $("btnBack").onclick = () => {
       document.body.classList.remove("in-app");
       $("btnBack").style.display = "none";
     };
-    $("btnStart").onclick = openApp;
-    $("btnTrial").onclick = () => window.open(WA, "_blank");
-    $("btnBook").onclick = () => window.open(WA, "_blank");
+    $("btnPickTop").onclick = () => openApp();
+    $("btnTestTop").onclick = () => openApp();
+    $("btnProgram").onclick = () => openApp();
+    $("btnApply").onclick = () => window.open(WA, "_blank", "noopener,noreferrer");
     $("btnLogin").onclick = () => $("loginModal").classList.add("open");
     $("mClose").onclick = () => $("loginModal").classList.remove("open");
 
     $("inCode").oninput = () => {
       const m = $("inCode").value.trim().match(/^(\d{4})(\d{2})(\d{2})-/);
-      if (!m) { $("codeStatus").textContent = ""; return; }
-      const end = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+      if (!m) {
+        $("codeStatus").textContent = "";
+        return;
+      }
+      const end = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
       const now = new Date();
-      const left = Math.round((end - Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())) / 86400000);
-      $("codeStatus").textContent = left < 0 ? "Срок кода истёк" : `Осталось дней: ${left} (до ${m[3]}.${m[2]}.${m[1]})`;
+      const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+      const left = Math.round((end - today) / 86400000);
+      $("codeStatus").textContent = left < 0
+        ? "Срок кода истёк"
+        : `Осталось дней: ${left} (до ${m[3]}.${m[2]}.${m[1]})`;
     };
 
     $("loginForm").onsubmit = e => {
       e.preventDefault();
       const full = [$("inLast").value.trim(), $("inFirst").value.trim()].filter(Boolean).join(" ");
       const code = $("inCode").value.trim().toUpperCase();
-      if (!full || !code) { $("loginErr").textContent = "Заполните фамилию, имя и код."; return; }
+      if (!full || !code) {
+        $("loginErr").textContent = "Заполните фамилию, имя и код.";
+        return;
+      }
       localStorage.setItem("ls_name", full);
       localStorage.setItem("course_code", code);
       $("loginModal").classList.remove("open");
@@ -441,19 +503,23 @@
             code: localStorage.getItem("course_code") || "",
             level: $("level").value,
             grade: Number($("grade").value) || undefined,
-            topic: $("topic").value || (track === "ielts" ? "IELTS Speaking Part 1" : "Present Simple"),
+            topic: $("topic").value || "Present Simple",
             answer: $("answer").value,
             task: lastTask
           })
         });
         const data = await res.json();
-        if (!res.ok) { $("output").textContent = data.error || ("Ошибка " + res.status); return; }
+        if (!res.ok) {
+          $("output").textContent = data.error || ("Ошибка " + res.status);
+          return;
+        }
         if (mode === "lesson") lastTask = data.text || "";
         $("output").textContent = data.text || "";
       } catch (err) {
         $("output").textContent = err.message;
       }
     }
+
     $("btnGen").onclick = () => callAI("lesson");
     $("btnCheck").onclick = () => callAI("check");
 
