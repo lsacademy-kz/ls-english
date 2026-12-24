@@ -3,21 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>LS Academy — by Lyazzat Serikbayevna</title>
+  <title>LS Academy by Lyazzat Serikbayevna — Английский онлайн 3–11 классы, IELTS и взрослые</title>
+  <meta name="description" content="Индивидуальные онлайн-уроки английского языка с преподавателем и ИИ-тренажёром 24/7 в LS Academy: школьный курс 3–11 классы, IELTS Band 5.5–8.0 и английский для взрослых.">
+  <meta property="og:title" content="LS Academy by Lyazzat Serikbayevna">
+  <meta property="og:description" content="Индивидуальные уроки английского с преподавателем и ИИ на платформе LS Academy. Бесплатная диагностика и подбор программы.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%23ffffff'%3ELS%3C/text%3E%3C/svg%3E">
   <style>
     :root {
       --bg: #071022;
+      --bg-soft: #0b162b;
       --card: #0f1b33;
+      --card-hi: #142444;
       --line: rgba(148, 163, 184, 0.22);
       --text: #f8fafc;
       --muted: #94a3b8;
       --gold: #f5c85b;
       --blue: #2563eb;
+      --ok: #34d399;
+      --err: #fca5a5;
+      --r-md: 16px;
+      --r-lg: 22px;
+      --shadow: 0 20px 48px rgba(2, 6, 23, 0.45);
     }
     * { box-sizing: border-box; }
-    html, body {
+    html { scroll-behavior: smooth; }
+    body {
       margin: 0;
-      padding: 0;
+      padding: 0 0 74px;
       min-height: 100vh;
       background-color: var(--bg);
       background-image:
@@ -25,22 +37,39 @@
         linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
       background-size: 36px 36px;
       color: var(--text);
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
     }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 24px 48px; }
-    .nav {
+    @media (min-width: 881px) { body { padding-bottom: 0; } }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    header.site-head {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 16, 34, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
+      gap: 12px;
+      padding: 12px 0;
     }
-    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      flex: 0 0 auto;
+    }
     .logo {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 13px;
       background: var(--blue);
       color: #fff;
@@ -48,60 +77,30 @@
       font-size: 18px;
       display: grid;
       place-items: center;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
     }
-    .brand-name { font-size: 18px; font-weight: 800; line-height: 1.15; }
-    .brand-sub { font-size: 12px; color: var(--muted); }
-    .links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; align-items: center; }
-    .links a { color: #e2e8f0; text-decoration: none; cursor: pointer; font-weight: 600; }
-    .dd { position: relative; display: inline-flex; align-items: center; }
-    .dd-menu {
-      position: absolute;
-      top: calc(100% + 10px);
-      left: 0;
-      min-width: 250px;
-      padding: 6px;
-      border-radius: 14px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-      display: none;
-      flex-direction: column;
-      gap: 2px;
-      z-index: 60;
-    }
-    .dd.open .dd-menu { display: flex; }
-    .dd-menu button {
-      width: 100%;
-      text-align: left;
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 12px;
-      background: transparent;
-      color: var(--text);
-      font-size: 13.5px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-    }
-    .dd-menu button:hover {
-      background: rgba(245, 200, 91, 0.14);
-      color: var(--gold);
-    }
-    .sublinks {
+    .brand-name { font-size: 16px; font-weight: 800; line-height: 1.15; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); }
+    .nav-main { display: flex; align-items: center; gap: 18px; font-size: 13.5px; font-weight: 600; }
+    .nav-main a { text-decoration: none; color: #e2e8f0; white-space: nowrap; }
+    .nav-main a:hover { color: var(--gold); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+    .nav-sub {
       display: flex;
+      align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 20px;
       flex-wrap: wrap;
-      padding: 12px 0 8px;
+      padding: 9px 0 11px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
       font-size: 12.5px;
     }
-    .sublinks a { color: var(--muted); text-decoration: none; cursor: pointer; }
-    .sublinks a:hover, .links a:hover { color: var(--gold); }
-    .right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-sub a { text-decoration: none; color: var(--muted); font-weight: 600; }
+    .nav-sub a:hover { color: var(--gold); }
     .pills {
       display: inline-flex;
-      gap: 4px;
-      padding: 4px;
+      gap: 3px;
+      padding: 3px;
       border-radius: 999px;
       background: var(--card);
       border: 1px solid var(--line);
@@ -109,813 +108,1236 @@
     .pills button {
       border: 0;
       border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 12.5px;
-      font-weight: 700;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
       background: transparent;
       color: var(--muted);
       cursor: pointer;
     }
     .pills button.active { background: var(--blue); color: #fff; }
     .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       border: 0;
       border-radius: 999px;
-      padding: 11px 22px;
-      font-size: 13.5px;
+      padding: 12px 22px;
+      font-size: 14px;
       font-weight: 800;
-      cursor: pointer;
       font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
-    .btn-sm { padding: 8px 15px; font-size: 12.5px; }
-    .btn-gold { background: var(--gold); color: #0b1426; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-sm { padding: 8px 14px; font-size: 12.5px; white-space: nowrap; }
+    .btn-gold { background: var(--gold); color: #0b1426; box-shadow: 0 10px 24px rgba(245, 200, 91, 0.22); }
+    .btn-blue { background: var(--blue); color: #fff; }
     .btn-dark { background: var(--card); color: var(--text); border: 1px solid var(--line); }
+    .burger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none;
+      padding: 14px 20px 20px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--line);
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a, .mobile-drawer button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 0;
+      border: 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      background: transparent;
+      color: #e2e8f0;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    @media (max-width: 1080px) {
+      .nav-main, .nav-sub, .desk-only { display: none; }
+      .burger { display: inline-grid; place-items: center; }
+    }
     .hero {
+      padding: 40px 0 46px;
       display: grid;
       grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
       align-items: center;
       gap: 36px;
-      min-height: calc(100vh - 260px);
-      padding-top: 12px;
     }
-    .hero-left { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 6px 14px;
       border-radius: 999px;
       background: var(--blue);
       color: #fff;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 800;
+      margin-bottom: 14px;
     }
-    .title { margin: 0; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.08; font-weight: 900; }
-    .title span { display: block; color: var(--gold); }
-    .sub { margin: 0; font-size: 15px; line-height: 1.55; color: #cbd5e1; max-width: 520px; }
-    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 500px; }
-    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
-    .stat b { display: block; font-size: 19px; color: var(--gold); }
-    .stat span { font-size: 12px; color: var(--muted); }
-    .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
-    .hero-right { position: relative; display: flex; justify-content: flex-end; min-height: 420px; }
-    .photo-frame {
-      width: 86%;
-      height: 420px;
-      border-radius: 22px;
+    h1.hero-title {
+      margin: 0 0 14px;
+      font-size: clamp(32px, 4.6vw, 54px);
+      line-height: 1.07;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    h1.hero-title span { display: block; color: var(--gold); }
+    .hero-sub {
+      margin: 0 0 22px;
+      font-size: 15.5px;
+      color: #cbd5e1;
+      max-width: 540px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 14px 15px;
+      box-shadow: var(--shadow);
+    }
+    .stat-card b { display: block; font-size: 21px; color: var(--gold); line-height: 1.15; }
+    .stat-card span { font-size: 12px; color: var(--muted); }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-right { position: relative; display: flex; justify-content: flex-end; }
+    .hero-photo {
+      width: 88%;
+      height: 440px;
+      border-radius: var(--r-lg);
       overflow: hidden;
       background: var(--card);
       border: 1px solid var(--line);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: var(--shadow);
     }
-    .photo-frame img {
+    .hero-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 12%;
       transform: scale(1.22);
       transform-origin: center top;
-      display: block;
     }
-    .mini-card {
+    .float-pill {
       position: absolute;
       left: 0;
-      bottom: 24px;
+      bottom: 26px;
       padding: 12px 16px;
-      border-radius: 14px;
+      border-radius: var(--r-md);
       background: var(--card);
-      border: 1px solid rgba(245, 200, 91, 0.4);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
-      transform: rotate(-3deg);
+      border: 1px solid rgba(245, 200, 91, 0.45);
+      box-shadow: var(--shadow);
+      transform: rotate(-2.5deg);
     }
-    .mini-card b { display: block; font-size: 11px; color: var(--gold); margin-bottom: 4px; }
-    .mini-card span { font-size: 13px; font-weight: 700; color: var(--text); }
-    .namecard {
+    .float-pill b { display: block; font-size: 11px; color: var(--gold); letter-spacing: 0.06em; }
+    .float-pill span { font-size: 13px; font-weight: 700; }
+    .leader-tag {
       position: absolute;
-      right: 18px;
-      bottom: 18px;
+      right: 16px;
+      bottom: 16px;
       padding: 10px 14px;
-      border-radius: 12px;
+      border-radius: 14px;
       background: rgba(7, 16, 34, 0.92);
       border: 1px solid var(--line);
     }
-    .namecard b { display: block; font-size: 13.5px; color: var(--gold); }
-    .namecard span { font-size: 11.5px; color: #cbd5e1; }
-    .prog-bar {
-      margin-top: 22px;
-      padding: 20px 22px;
-      border-radius: 18px;
+    .leader-tag b { display: block; font-size: 13.5px; color: var(--gold); }
+    .leader-tag span { font-size: 11.5px; color: #cbd5e1; }
+    section.block { padding: 48px 0; }
+    .sec-head { margin-bottom: 24px; max-width: 720px; }
+    .sec-kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .sec-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3.2vw, 36px);
+      line-height: 1.15;
+      font-weight: 900;
+    }
+    .sec-head p { margin: 0; font-size: 14.5px; color: var(--muted); }
+    .panel {
       background: var(--card);
       border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
     }
-    .prog-title {
-      margin: 0 0 14px;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text);
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .card {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 18px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .prog-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .prog-card {
+    .card:hover { border-color: rgba(245, 200, 91, 0.45); transform: translateY(-2px); }
+    .card h3 { margin: 0 0 6px; font-size: 16.5px; font-weight: 800; }
+    .card p { margin: 0; font-size: 13.5px; color: #cbd5e1; }
+    .prog-tab {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 15px 16px;
-      border-radius: 14px;
-      background: var(--bg);
+      border-radius: var(--r-md);
+      background: var(--bg-soft);
       border: 1px solid var(--line);
       color: var(--text);
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 700;
       font-family: inherit;
       text-align: left;
       cursor: pointer;
     }
-    .prog-card:hover { border-color: rgba(245, 200, 91, 0.55); }
-    .prog-card.active {
+    .prog-tab.active {
       border-color: var(--gold);
-      background: rgba(245, 200, 91, 0.08);
-    }
-    .prog-left { display: flex; align-items: center; gap: 11px; }
-    .prog-ico {
-      width: 34px;
-      height: 34px;
-      flex: 0 0 34px;
-      border-radius: 10px;
-      background: rgba(37, 99, 235, 0.18);
+      background: rgba(245, 200, 91, 0.1);
       color: var(--gold);
+    }
+    .prog-detail {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 18px;
+      align-items: center;
+      padding: 20px;
+      border-radius: var(--r-md);
+      background: var(--bg);
+      border: 1px solid rgba(245, 200, 91, 0.35);
+    }
+    .meta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+    .price-big { font-size: 26px; font-weight: 900; color: var(--gold); margin-bottom: 10px; }
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--blue), #1d4ed8);
+      color: #fff;
+      font-weight: 900;
+      font-size: 18px;
       display: grid;
       place-items: center;
-      font-size: 16px;
-    }
-    .prog-arrow { color: var(--muted); font-size: 18px; line-height: 1; }
-    .prog-check {
-      position: absolute;
-      top: 7px;
-      right: 10px;
-      font-size: 11px;
-      font-weight: 900;
-      color: var(--gold);
-      display: none;
-    }
-    .prog-card.active .prog-check { display: block; }
-        .faq-sec {
-      margin-top: 22px;
-      padding: 22px;
-      border-radius: 18px;
-      background: var(--card);
-      border: 1px solid var(--line);
-    }
-    .faq-title {
-      margin: 0 0 14px;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .faq-item {
-      border-radius: 14px;
-      background: var(--bg);
-      border: 1px solid var(--line);
+      margin-bottom: 12px;
       overflow: hidden;
     }
-    .faq-item[open] {
-      border-color: rgba(245, 200, 91, 0.5);
-    }
-    .faq-item summary {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 15px 18px;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-    }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item[open] summary { color: var(--gold); }
-    .faq-item summary::after {
-      content: "+";
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1;
-      flex: 0 0 auto;
-    }
-    .faq-item[open] summary::after { content: "−"; }
-    .faq-body {
-      padding: 0 18px 16px;
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: #cbd5e1;
-    }
-    .faq-body p { margin: 0 0 10px; }
-    .faq-body p:last-child { margin-bottom: 0; }
-    body.in-app #faqSec { display: none; }
-        .org-sec {
-      display: none;
-      margin-top: 22px;
-      padding: 22px;
-      border-radius: 18px;
-      background: var(--card);
-      border: 1px solid rgba(245, 200, 91, 0.45);
-    }
-    .org-sec.open { display: block; }
-    .org-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .org-head h2 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .org-grid {
+    .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .founder-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 28px;
+      align-items: center;
     }
-    .org-col {
+    .founder-photo {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      box-shadow: var(--shadow);
+    }
+    .founder-photo img { width: 100%; height: auto; display: block; }
+    .tariff { display: flex; flex-direction: column; gap: 12px; }
+    .tariff.featured { border-color: var(--gold); background: var(--card-hi); }
+    .tariff ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: #cbd5e1; display: grid; gap: 6px; }
+    .calc-bar {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
       padding: 18px;
-      border-radius: 14px;
+      border-radius: var(--r-md);
       background: var(--bg);
       border: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
     }
-    .org-col h3 {
-      margin: 0;
-      padding-bottom: 10px;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text);
-      border-bottom: 2px solid var(--gold);
-      display: inline-block;
-      align-self: flex-start;
-    }
-    .org-item {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      padding-left: 10px;
-      border-left: 2px solid rgba(37, 99, 235, 0.7);
-    }
-    .org-ico {
-      font-size: 18px;
-      line-height: 1.2;
-      flex: 0 0 auto;
-    }
-    .org-item b {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 14px;
-      color: var(--gold);
-    }
-    .org-item p {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.55;
-      color: #cbd5e1;
-    }
-    body.in-app #orgSec { display: none; }
-    @media (max-width: 880px) {
-      .org-grid { grid-template-columns: 1fr; }
-    }
-
-#appView { display: none; padding-top: 16px; }
-    body.in-app #heroView, body.in-app #subLinks, body.in-app #progBar { display: none; }
-    body.in-app #appView { display: block; }
-    .app-grid { display: grid; grid-template-columns: 350px minmax(0, 1fr); gap: 18px; align-items: start; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
     input, select, textarea {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
       border: 1px solid var(--line);
       background: var(--bg);
       color: var(--text);
       font-size: 14px;
       font-family: inherit;
     }
-    #output {
-      min-height: 240px;
-      max-height: 460px;
-      overflow-y: auto;
-      padding: 16px 18px;
-      border-radius: 12px;
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(245, 200, 91, 0.45); border-color: var(--gold); }
+    .quiz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .quiz-opt {
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 14px;
       background: var(--bg);
       border: 1px solid var(--line);
-      line-height: 1.65;
-      font-size: 15px;
-      white-space: pre-wrap;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
     }
+    .quiz-opt:hover { border-color: var(--gold); }
+    .faq-list { display: grid; gap: 10px; }
+    details.faq-item {
+      border-radius: var(--r-md);
+      background: var(--card);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    details.faq-item[open] { border-color: rgba(245, 200, 91, 0.5); }
+    details.faq-item summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; color: var(--gold); font-size: 20px; font-weight: 800; }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item .faq-body { padding: 0 18px 16px; font-size: 13.5px; color: #cbd5e1; }
+    footer.site-foot {
+      margin-top: 40px;
+      padding: 36px 0 40px;
+      border-top: 1px solid var(--line);
+      background: rgba(7, 16, 34, 0.85);
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+    .foot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .foot-links { display: flex; flex-direction: column; gap: 8px; }
+    .foot-links a { text-decoration: none; color: #cbd5e1; }
+    .foot-links a:hover { color: var(--gold); }
+    .wa-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 80px;
+      z-index: 45;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 14px 32px rgba(22, 163, 74, 0.38);
+    }
+    .sticky-cta {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 45;
+      display: flex;
+      justify-content: center;
+    }
+    .sticky-cta .btn { width: 100%; }
+    @media (min-width: 881px) {
+      .wa-fab { bottom: 20px; }
+      .sticky-cta { display: none; }
+    }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.45s ease, transform 0.45s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    .msg-ok { font-size: 13px; color: var(--ok); min-height: 18px; }
+    .msg-err { font-size: 13px; color: var(--err); min-height: 18px; }
     .backdrop {
       position: fixed;
       inset: 0;
+      z-index: 80;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: rgba(3, 8, 20, 0.8);
+      padding: 18px;
+      background: rgba(2, 6, 23, 0.8);
       backdrop-filter: blur(6px);
-      z-index: 70;
     }
     .backdrop.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: var(--r-lg);
       padding: 24px;
-      display: flex;
-      flex-direction: column;
+      display: grid;
       gap: 12px;
     }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; }
-    .modal-head h3 { margin: 0; font-size: 19px; }
-    .info-line { font-size: 12.5px; color: var(--gold); min-height: 16px; }
-    .err-line { font-size: 12.5px; color: #fca5a5; min-height: 16px; }
     @media (max-width: 880px) {
-      .hero, .app-grid { grid-template-columns: 1fr; }
-      .prog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .photo-frame { width: 100%; height: 340px; }
-      .mini-card { display: none; }
-    }
-    @media (max-width: 520px) {
-      .prog-grid { grid-template-columns: 1fr; }
+      .hero, .grid-2, .grid-3, .grid-4, .prog-detail, .founder-grid, .calc-bar, .foot-grid, .quiz-opts {
+        grid-template-columns: 1fr;
+      }
+      .hero-photo { width: 100%; height: 340px; }
+      .float-pill { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="nav">
-      <a class="brand" href="#top">
-        <div class="logo">LS</div>
-        <div>
-          <div class="brand-name">LS Academy</div>
-          <div class="brand-sub">by Lyazzat Serikbayevna</div>
+  <header class="site-head">
+    <div class="wrap">
+      <div class="nav-top">
+        <a class="brand" href="#top">
+          <div class="logo">LS</div>
+          <div>
+            <div class="brand-name">LS Academy</div>
+            <div class="brand-sub">by Lyazzat Serikbayevna</div>
+          </div>
+        </a>
+        <nav class="nav-main" aria-label="Main">
+          <a href="#programs" data-pick="0" data-i18n="m1">Английский язык</a>
+          <a href="#programs" data-pick="3" data-i18n="m2">Подготовка к IELTS</a>
+          <a href="#programs" data-pick="2" data-i18n="m3">Школьный курс 3–11</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="#matcher" class="btn btn-gold btn-sm desk-only" data-i18n="bPick">Подобрать курс</a>
+          <a href="#test" class="btn btn-dark btn-sm desk-only" data-i18n="bTest">Онлайн-тест</a>
+          <button type="button" class="btn btn-dark btn-sm" id="openLogin" data-i18n="bLogin">Войти</button>
+          <div class="pills">
+            <button type="button" data-lang="ru" class="active">RU</button>
+            <button type="button" data-lang="kk">KZ</button>
+          </div>
+          <button type="button" class="burger" id="burgerBtn" aria-label="Menu">☰</button>
         </div>
-      </a>
-      <nav class="links" id="topLinks"></nav>
-      <div class="right">
-        <button type="button" class="btn btn-gold btn-sm" id="btnPickTop"></button>
-        <button type="button" class="btn btn-dark btn-sm" id="btnTestTop"></button>
-        <button type="button" class="btn btn-dark btn-sm" id="btnLogin"></button>
-        <div class="pills">
-          <button type="button" data-lang="ru" class="active">RU</button>
-          <button type="button" data-lang="kk">KZ</button>
-        </div>
-        <button type="button" class="btn btn-dark btn-sm" id="btnBack" style="display:none"></button>
       </div>
-    </header>
-    <nav class="sublinks" id="subLinks"></nav>
+      <nav class="nav-sub" aria-label="Sections">
+        <a href="#programs" data-i18n="s1">Программа обучения</a>
+        <a href="#platform" data-i18n="s2">Онлайн-платформа</a>
+        <a href="#process" data-i18n="s3">Организация обучения</a>
+        <a href="#teachers" data-i18n="s4">Преподаватели</a>
+        <a href="#reviews" data-i18n="s5">Отзывы</a>
+        <a href="#pricing" data-i18n="s6">Стоимость</a>
+        <a href="#faq" data-i18n="s7">Вопросы и ответы</a>
+      </nav>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#programs" data-pick="0" data-i18n="m1">Английский язык</a>
+      <a href="#programs" data-pick="3" data-i18n="m2">Подготовка к IELTS</a>
+      <a href="#programs" data-pick="2" data-i18n="m3">Школьный курс 3–11</a>
+      <a href="#matcher" data-i18n="bPick">Подобрать курс</a>
+      <a href="#test" data-i18n="bTest">Онлайн-тест</a>
+      <a href="#programs" data-i18n="s1">Программа обучения</a>
+      <a href="#platform" data-i18n="s2">Онлайн-платформа</a>
+      <a href="#process" data-i18n="s3">Организация обучения</a>
+      <a href="#teachers" data-i18n="s4">Преподаватели</a>
+      <a href="#reviews" data-i18n="s5">Отзывы</a>
+      <a href="#pricing" data-i18n="s6">Стоимость</a>
+      <a href="#faq" data-i18n="s7">Вопросы и ответы</a>
+    </div>
+  </header>
 
-    <section id="heroView" class="hero">
-      <div class="hero-left">
-        <div class="badge" id="heroBadge"></div>
-        <h1 class="title" id="heroTitle"></h1>
-        <p class="sub" id="heroSub"></p>
-        <div class="stats" id="heroStats"></div>
-        <div class="ctas">
-          <button type="button" class="btn btn-gold" id="btnApply"></button>
-          <button type="button" class="btn btn-dark" id="btnProgram"></button>
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div>
+        <div class="badge" data-i18n="heroBadge">Онлайн-обучение</div>
+        <h1 class="hero-title" id="heroTitle">Английский онлайн в LS Academy</h1>
+        <p class="hero-sub" data-i18n="heroSub">Индивидуальные уроки с преподавателем и ИИ на платформе LS Academy. Подберём программу под вашу цель и уровень.</p>
+        <div class="hero-stats">
+          <div class="stat-card"><b>365</b><span data-i18n="st1">дней программы</span></div>
+          <div class="stat-card"><b id="statPair">1 на 1</b><span data-i18n="st2">с ИИ-учителем</span></div>
+          <div class="stat-card"><b>3–11</b><span data-i18n="st3">классы и IELTS</span></div>
+        </div>
+        <div class="hero-ctas">
+          <a href="#lead" class="btn btn-gold" data-i18n="ctaLead">Оставить заявку</a>
+          <a href="#matcher" class="btn btn-dark" data-i18n="ctaProg">Подобрать программу</a>
         </div>
       </div>
       <div class="hero-right">
-        <div class="photo-frame">
-          <img src="teacher.jpg.png" alt="LS Academy">
+        <div class="hero-photo">
+          <img src="teacher.jpg.png" alt="Ляззат Серикбаевна — академический руководитель LS Academy">
         </div>
-        <div class="mini-card">
+        <div class="float-pill">
           <b>LS ACADEMY</b>
-          <span id="miniCap"></span>
+          <span data-i18n="miniCap">Занятия в LS Academy</span>
         </div>
-        <div class="namecard">
-          <b id="teacherName"></b>
-          <span id="teacherRole"></span>
+        <div class="leader-tag">
+          <b data-i18n="leaderName">Ляззат Серикбаевна</b>
+          <span data-i18n="leaderRole">Академический руководитель</span>
         </div>
       </div>
     </section>
 
-    <section id="progBar" class="prog-bar">
-      <h2 class="prog-title" id="progTitle"></h2>
-      <div class="prog-grid" id="progGrid"></div>
+    <section id="programs" class="block reveal">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="k1">01 · Программы</span>
+        <h2 data-i18n="h1">Выберите программу</h2>
+        <p data-i18n="p1">Сразу видно срок, формат занятий, контроль прогресса и ежемесячную стоимость.</p>
+      </div>
+      <div class="panel">
+        <div class="grid-4" id="progTabs"></div>
+        <div class="prog-detail" id="progDetail"></div>
+      </div>
     </section>
 
-      
-             <section id="orgSec" class="org-sec">
-      <div class="org-head">
-        <h2 id="orgTitle"></h2>
-        <button type="button" class="btn btn-dark btn-sm" id="orgClose">×</button>
+    <section id="process" class="block reveal">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="k2">02 · Контроль результата</span>
+        <h2 data-i18n="h2">Как проходит обучение</h2>
+        <p data-i18n="p2">Родитель и ученик на каждом этапе видят, какая тема пройдена, где ошибки и когда следующий срез.</p>
       </div>
-      <div class="org-grid" id="orgGrid"></div>
-    </section>
-    <section id="orgSec" class="org-sec">
-      <div class="org-head">
-        <h2 id="orgTitle"></h2>
-        <button type="button" class="btn btn-dark btn-sm" id="orgClose">×</button>
-      </div>
-      <div class="org-grid" id="orgGrid"></div>
+      <div class="grid-3" id="processGrid"></div>
     </section>
 
-    <section id="faqSec" class="faq-sec">
-      <h2 class="faq-title" id="faqTitle"></h2>
+    <section id="platform" class="block reveal">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="k3">03 · Платформа</span>
+        <h2 data-i18n="h3">Онлайн-платформа LS Academy</h2>
+        <p data-i18n="p3">Всё собрано в одном личном кабинете на телефоне и компьютере — без пересылок файлов в чатах.</p>
+      </div>
+      <div class="grid-3" id="platformGrid"></div>
+    </section>
+
+    <section id="levels" class="block reveal">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="k4">04 · Программа по уровням</span>
+        <h2 data-i18n="h4">Что ученик умеет после каждого этапа</h2>
+        <p data-i18n="p4">Чёткие навыки по шкале CEFR от A1 до C1 и целевому диапазону IELTS Band 5.5–8.0.</p>
+      </div>
+      <div class="grid-3" id="levelsGrid"></div>
+    </section>
+
+    <section id="teachers" class="block reveal">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="k5">05 · Команда</span>
+        <h2 data-i18n="h5">Преподаватели и методика</h2>
+        <p data-i18n="p5">Живые разборы с преподавателем сочетаются с ежедневной практикой на ИИ-тренажёре.</p>
+      </div>
+      <div class="grid-3" id="teachersGrid"></div>
+    </section>
+
+    <section id="founder" class="block reveal">
+      <div class="panel founder-grid">
+        <div class="founder-photo">
+          <img src="teacher.jpg.png" alt="Ляззат Серикбаевна с цветами и табличкой">
+        </div>
+        <div>
+          <span class="sec-kicker" data-i18n="k6">06 · Об основателе</span>
+          <h2 style="margin:0 0 12px;font-size:clamp(24px,3vw,34px)" data-i18n="leaderName">Ляззат Серикбаевна</h2>
+          <p style="margin:0 0 12px;color:#cbd5e1;font-size:15px" data-i18n="founderP1">Академический руководитель и автор программы LS Academy. Выстроила систему, в которой школьники 3–11 классов, абитуриенты IELTS и взрослые не зубрят таблицы, а ежедневно применяют язык в речи и письме.</p>
+          <p style="margin:0 0 18px;color:#cbd5e1;font-size:15px" data-i18n="founderP2">Каждый модуль объясняется на русском и казахском языках, а домашние задания и промежуточные срезы фиксируют реальный прогресс для ученика и родителей.</p>
+          <a href="#lead" class="btn btn-gold" data-i18n="ctaLead">Оставить заявку</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="block reveal">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="k7">07 · До / После</span>
+        <h2 data-i18n="h7">Результаты и отзывы</h2>
+        <p data-i18n="p7">Измеримые сдвиги по школьным оценкам, разговорной практике и баллам IELTS.</p>
+      </div>
+      <div class="grid-3" id="reviewsGrid"></div>
+    </section>
+
+    <section id="pricing" class="block reveal">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="k8">08 · Тарифы и рассрочка</span>
+        <h2 data-i18n="h8">Стоимость обучения</h2>
+        <p data-i18n="p8">Доступна рассрочка 0-0-6 и возврат остатка за непроведённые занятия по условиям договора.</p>
+      </div>
+      <div class="panel">
+        <div class="grid-3" id="tariffsGrid"></div>
+        <div class="calc-bar">
+          <div>
+            <label for="calcTariff" data-i18n="cTariff">Тариф</label>
+            <select id="calcTariff"></select>
+          </div>
+          <div>
+            <label for="calcMonths" data-i18n="cMonths">Срок (мес.)</label>
+            <select id="calcMonths">
+              <option value="1">1</option>
+              <option value="3">3</option>
+              <option value="6">6</option>
+              <option value="12">12</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcPay" data-i18n="cPay">Оплата</label>
+            <select id="calcPay">
+              <option value="full" data-i18n="payFull">Полная оплата</option>
+              <option value="inst" data-i18n="payInst">Рассрочка 6 мес.</option>
+            </select>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:4px" data-i18n="cTotalLbl">Итого</div>
+            <div id="calcResult" style="font-size:20px;font-weight:900;color:var(--gold)">29 000 ₸</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="matcher" class="block reveal">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="kMatch">Подбор за 30 секунд</span>
+        <h2 data-i18n="hMatch">Подбор программы по 4 вопросам</h2>
+      </div>
+      <div class="panel" id="matcherBox"></div>
+    </section>
+
+    <section id="test" class="block reveal">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="k9">09 · Диагностика</span>
+        <h2 data-i18n="h9">Онлайн-тест уровня (12 вопросов)</h2>
+        <p data-i18n="p9">После 12-го вопроса покажем ориентировочный уровень CEFR и закрепим его в заявке.</p>
+      </div>
+      <div class="panel" id="quizBox"></div>
+    </section>
+
+    <section id="faq" class="block reveal">
+      <div class="sec-head">
+        <span class="sec-kicker" data-i18n="k10">10 · FAQ</span>
+        <h2 data-i18n="h10">Вопросы и ответы</h2>
+      </div>
       <div class="faq-list" id="faqList"></div>
     </section>
 
-      <h2 class="faq-title" id="faqTitle"></h2>
-      <div class="faq-list" id="faqList"></div>
-    </section>
- <section id="appView">
-      <div class="app-grid">
-        <div class="card">
-          <div class="info-line" id="studentBadge"></div>
-          <div class="row2">
+    <section id="lead" class="block reveal">
+      <div class="panel">
+        <div class="sec-head">
+          <span class="sec-kicker" data-i18n="k11">11 · Заявка</span>
+          <h2 data-i18n="h11">Оставьте заявку — перезвоним и подберём программу</h2>
+          <p data-i18n="p11">Разберём текущую цель, покажем платформу на русском или казахском и согласуем расписание.</p>
+        </div>
+        <div id="attachedLevel" class="chip" style="display:none;margin-bottom:14px;color:var(--gold)"></div>
+        <form id="leadForm" novalidate style="display:grid;gap:14px">
+          <div class="grid-2">
             <div>
-              <label for="level" id="lblLevel">Уровень</label>
-              <select id="level">
-                <option>A1</option>
-                <option>A2</option>
-                <option>B1</option>
-                <option>B2</option>
-                <option>C1</option>
-              </select>
+              <label for="fName" data-i18n="fName">Имя</label>
+              <input id="fName" type="text" autocomplete="name" required>
             </div>
             <div>
-              <label for="grade" id="lblGrade">Класс (3–11)</label>
-              <select id="grade">
-                <option value="0">—</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-                <option value="6">6</option>
-                <option value="7">7</option>
-                <option value="8">8</option>
-                <option value="9">9</option>
-                <option value="10">10</option>
-                <option value="11">11</option>
-              </select>
+              <label for="fPhone" data-i18n="fPhone">Телефон / WhatsApp (+7)</label>
+              <input id="fPhone" type="tel" placeholder="+7 747 000 00 00" autocomplete="tel" required>
             </div>
           </div>
-          <div>
-            <label for="topic" id="lblTopic">Тема урока или цель</label>
-            <input id="topic" placeholder="Present Simple / IELTS Speaking Part 1">
+          <div class="grid-3">
+            <div>
+              <label for="fWho" data-i18n="fWho">Для кого обучение</label>
+              <select id="fWho"></select>
+            </div>
+            <div>
+              <label for="fGoal" data-i18n="fGoal">Класс или цель</label>
+              <input id="fGoal" type="text" placeholder="5 класс / IELTS 7.0">
+            </div>
+            <div>
+              <label for="fTime" data-i18n="fTime">Удобное время звонка</label>
+              <select id="fTime"></select>
+            </div>
           </div>
-          <button type="button" class="btn btn-gold" id="btnGen">Сгенерировать урок</button>
-        </div>
-        <div class="card">
-          <div id="output"></div>
+          <div class="msg-err" id="leadErr"></div>
+          <div class="msg-ok" id="leadOk"></div>
           <div>
-            <label for="answer" id="lblAns">Ваш ответ</label>
-            <textarea id="answer" rows="3"></textarea>
+            <button type="submit" class="btn btn-gold" data-i18n="fSubmit">Отправить заявку</button>
           </div>
-          <button type="button" class="btn btn-gold" id="btnCheck">Проверить ответ с ИИ</button>
-        </div>
+        </form>
       </div>
     </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div>
+        <b style="font-size:15px;color:#fff">LS Academy by Lyazzat Serikbayevna</b>
+        <p style="margin:8px 0 0;color:var(--muted)" data-i18n="footAddr">Казахстан · онлайн-обучение по всему РК и миру</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://wa.me" target="_blank" rel="noopener noreferrer">WhatsApp: +7 747 179 47 88</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram: @lyazzat_serikbayevna</a>
+        <a href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram: @lsacademy_kz</a>
+      </div>
+      <div class="foot-links">
+        <a href="#policy" id="openPolicy" data-i18n="footPolicy">Политика конфиденциальности</a>
+        <a href="#lead" data-i18n="ctaLead">Оставить заявку</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-fab" href="https://wa.me" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <div class="sticky-cta">
+    <a href="#lead" class="btn btn-gold" data-i18n="ctaLead">Оставить заявку</a>
   </div>
 
   <div class="backdrop" id="loginModal">
-    <form class="modal" id="loginForm">
-      <div class="modal-head">
-        <h3 id="mTitle">Вход</h3>
-        <button type="button" class="btn btn-dark btn-sm" id="mClose">×</button>
+    <form class="modal" id="loginForm" novalidate>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <h3 style="margin:0;font-size:19px" data-i18n="loginTitle">Вход по коду доступа</h3>
+        <button type="button" class="btn btn-dark btn-sm" id="closeLogin">×</button>
       </div>
-      <div><label for="inLast" id="lblLast">Фамилия</label><input id="inLast"></div>
-      <div><label for="inFirst" id="lblFirst">Имя</label><input id="inFirst"></div>
-      <div><label for="inCode" id="lblCode">Код доступа</label><input id="inCode" placeholder="20270118-BE1A1D8E"></div>
-      <div class="info-line" id="codeStatus"></div>
-      <div class="err-line" id="loginErr"></div>
-      <button type="submit" class="btn btn-gold" id="mSubmit">Войти</button>
+      <div>
+        <label for="lName" data-i18n="loginName">Фамилия и имя</label>
+        <input id="lName" type="text">
+      </div>
+      <div>
+        <label for="lCode" data-i18n="loginCode">Код доступа</label>
+        <input id="lCode" type="text" placeholder="20270118-BE1A1D8E">
+      </div>
+      <div class="msg-err" id="lErr"></div>
+      <div class="msg-ok" id="lStatus"></div>
+      <button type="submit" class="btn btn-gold" data-i18n="bLogin">Войти</button>
     </form>
   </div>
 
+  <div class="backdrop" id="policyModal">
+    <div class="modal">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <h3 style="margin:0;font-size:19px" data-i18n="footPolicy">Политика конфиденциальности</h3>
+        <button type="button" class="btn btn-dark btn-sm" id="closePolicy">×</button>
+      </div>
+      <p style="margin:0;color:#cbd5e1;font-size:14px" data-i18n="policyText">Имя и номер телефона из формы используются только для обратной связи, диагностики уровня и подбора учебной программы LS Academy и не передаются третьим лицам.</p>
+    </div>
+  </div>
+
   <script>
-    const API = "https://" + ["english-course", "aakauntov85", "workers", "dev"].join(".");
-    const WA = "https://" + ["wa", "me"].join(".") + "/77471794788";
-    const T = {
+    const WA_URL = "https://" + ["wa", "me"].join(".") + "/77471794788";
+    const DATA = {
       ru: {
-        nav: ["Английский язык", "Подготовка к IELTS", "Школьный курс 3–11"],
-        engMenu: ["Английский для взрослых", "Английский для подростков", "Английский для детей"],
-        subnav: ["Программа обучения", "Онлайн-платформа", "Организация обучения", "Преподаватели", "Отзывы", "Стоимость", "Вопросы и ответы"],
-        pickTop: "Подобрать курс",
-        testTop: "Онлайн-тест",
-        login: "Войти",
-        back: "← На главную",
-        badge: "Онлайн-обучение",
-        titleTop: "Английский онлайн",
-        titleAccent: "в LS Academy",
-        sub: "Индивидуальные уроки с преподавателем и ИИ на платформе LS Academy. Подберём программу под вашу цель и уровень.",
-        stats: [["365", "дней программы"], ["1 на 1", "с ИИ-учителем"], ["3–11", "классы и IELTS"]],
-        apply: "Оставить заявку",
-        program: "Подобрать программу",
-        mini: "Занятия в LS Academy",
-        tName: "Ляззат Серикбаевна",
-        tRole: "Академический руководитель",
-        progTitle: "Выберите программу",
-        progs: ["Английский для взрослых", "Английский для подростков", "Английский для детей", "Подготовка к IELTS"],
-               faqTitle: "Вопросы и ответы",
-        faqs: [
-          [
-            "С чего начать обучение?",
-            [
-              "Начните с бесплатной диагностики. Обсудим вашу цель, определим уровень и подберём программу индивидуальных онлайн-занятий."
-            ]
-          ],
-          [
-            "Как определить мой уровень?",
-            [
-              "Пройдите диагностику перед началом обучения. Она поможет определить текущий уровень и подобрать подходящую программу. Если вы уже изучали английский, расскажите об этом при обращении в школу."
-            ]
-          ],
-          [
-            "Что делать, если прогресс не соответствует ожиданиям?",
-            [
-              "Обсудите трудности с преподавателем и школой: разберём, какие темы требуют дополнительной работы.",
-              "В договоре предусмотрено: компания не несёт ответственности за отсутствие или недостаточный прогресс при надлежащем оказании услуг. Отсутствие желаемого результата не считается ненадлежащим исполнением обязательств, за исключением случаев, когда ученик посещал не менее 90% занятий, своевременно и в полном объёме выполнял все домашние задания и проходил каждый предусмотренный программой промежуточный контроль с результатом не ниже 70%."
-            ]
-          ]
+        metaTitle: "LS Academy by Lyazzat Serikbayevna — Английский онлайн 3–11 классы, IELTS и взрослые",
+        metaDesc: "Индивидуальные онлайн-уроки английского языка с преподавателем и ИИ-тренажёром 24/7 в LS Academy: школьный курс 3–11 классы, IELTS Band 5.5–8.0 и английский для взрослых.",
+        m1: "Английский язык", m2: "Подготовка к IELTS", m3: "Школьный курс 3–11",
+        bPick: "Подобрать курс", bTest: "Онлайн-тест", bLogin: "Войти",
+        s1: "Программа обучения", s2: "Онлайн-платформа", s3: "Организация обучения",
+        s4: "Преподаватели", s5: "Отзывы", s6: "Стоимость", s7: "Вопросы и ответы",
+        heroBadge: "Онлайн-обучение",
+        heroTitle: "Английский онлайн в LS Academy",
+        heroSub: "Индивидуальные уроки с преподавателем и ИИ на платформе LS Academy. Подберём программу под вашу цель и уровень.",
+        pair: "1 на 1", st1: "дней программы", st2: "с ИИ-учителем", st3: "классы и IELTS",
+        ctaLead: "Оставить заявку", ctaProg: "Подобрать программу",
+        miniCap: "Занятия в LS Academy", leaderName: "Ляззат Серикбаевна", leaderRole: "Академический руководитель",
+        k1: "01 · Программы", h1: "Выберите программу", p1: "Сразу видно срок, формат занятий, контроль прогресса и ежемесячную стоимость.",
+        programs: [
+          { name: "Английский для взрослых", desc: "Разговорная речь для работы, созвонов, поездок и переезда без языкового барьера.", term: "3–12 месяцев", format: "2 урока/нед + ИИ 24/7", price: "39 000 ₸ / мес" },
+          { name: "Английский для подростков", desc: "Уверенное письмо, речь, школьные проекты и база для поступления в вузы.", term: "4–9 месяцев", format: "2 урока/нед + ИИ 24/7", price: "35 000 ₸ / мес" },
+          { name: "Английский для детей", desc: "Понятные уроки для 3–11 классов: домашки без слёз, словарь и чтение с поддержкой на RU и KZ.", term: "3–9 месяцев", format: "2 урока/нед + ИИ 24/7", price: "29 000 ₸ / мес" },
+          { name: "Подготовка к IELTS", desc: "Системная подготовка по Listening, Reading, Writing и Speaking на Band 5.5–8.0.", term: "3–6 месяцев", format: "3 урока/нед + пробные", price: "49 000 ₸ / мес" }
         ],
- outEmpty: "Выберите уровень, тему и нажмите «Сгенерировать урок».",
-        wait: "ИИ готовит ответ..."
+        k2: "02 · Контроль результата", h2: "Как проходит обучение", p2: "Родитель и ученик на каждом этапе видят, какая тема пройдена, где ошибки и когда следующий срез.",
+        process: [
+          ["Диагностика уровня", "Определяем стартовую точку по грамматике, словарю и пониманию текста за 15 минут."],
+          ["Личный план", "Фиксируем темы по неделям и понятную цель на ближайшие 4, 12 и 36 недель."],
+          ["Уроки 1 на 1", "Индивидуальная работа в удобном темпе без подстройки под отстающую группу."],
+          ["Практика с ИИ 24/7", "Ежедневные диалоги, разбор ошибок и озвучка на русском и казахском языках."],
+          ["Домашки с проверкой", "Каждое задание проверяется с объяснением «как написано → как естественно → почему»."],
+          ["Отчёт родителю", "Раз в месяц сводка посещаемости, выполненных заданий и баллов промежуточного среза."]
+        ],
+        k3: "03 · Платформа", h3: "Онлайн-платформа LS Academy", p3: "Всё собрано в одном личном кабинете на телефоне и компьютере — без пересылок файлов в чатах.",
+        platform: [
+          ["Личный кабинет", "Единый вход по коду доступа с сохранением прогресса и выбранного языка."],
+          ["Расписание", "Понятный календарь занятий и напоминания перед началом урока."],
+          ["Шкала прогресса", "Счётчик пройденных дней из 365, регулярность и динамика срезов."],
+          ["Словари модулей", "Слова урока в живых фразах с переводом на русский и казахский."],
+          ["Тесты и срезы", "Регулярная проверка тем с порогом усвоения от 70%."],
+          ["Записи уроков", "Повтор сложных объяснений и примеров в любое удобное время."]
+        ],
+        k4: "04 · Программа по уровням", h4: "Что ученик умеет после каждого этапа", p4: "Чёткие навыки по шкале CEFR от A1 до C1 и целевому диапазону IELTS Band 5.5–8.0.",
+        levels: [
+          ["A1 · Beginner", "Представляется, строит базовые фразы в Present Simple и понимает простые диалоги."],
+          ["A2 · Elementary", "Общается в поездках, магазине и кафе, говорит о прошлом и планах на будущее."],
+          ["B1 · Intermediate", "Поддерживает рабочий и учебный разговор, пишет связные письма и аргументирует мнение."],
+          ["B2 · Upper-Intermediate", "Свободно обсуждает сложные темы, использует Conditionals, Passive Voice и фразовые глаголы."],
+          ["C1 · Advanced", "Точно формулирует мысли в академическом и деловом стиле без пауз на перевод."],
+          ["IELTS Band 5.5–8.0", "Знает формат всех 4 модулей, тайминг, структуру Task 1/2 и критерии оценивания."]
+        ],
+        k5: "05 · Команда", h5: "Преподаватели и методика", p5: "Живые разборы с преподавателем сочетаются с ежедневной практикой на ИИ-тренажёре.",
+        teachers: [
+          { ini: "LS", photo: "teacher.jpg.png", name: "Ляззат Серикбаевна", exp: "10+ лет практики · C2", spec: "Академический руководитель, программа 3–11 и IELTS", cert: "TESOL · IELTS Academic Method" },
+          { ini: "АМ", name: "Айгерим М.", exp: "7 лет практики · C1", spec: "Школьный курс 3–11 классов и снятие языкового барьера", cert: "CELTA · Young Learners" },
+          { ini: "ДК", name: "Данияр К.", exp: "8 лет практики · C2", spec: "IELTS Writing & Speaking, деловой английский для взрослых", cert: "IELTS 8.5 · TKT Modules 1–3" }
+        ],
+        k6: "06 · Об основателе",
+        founderP1: "Академический руководитель и автор программы LS Academy. Выстроила систему, в которой школьники 3–11 классов, абитуриенты IELTS и взрослые не зубрят таблицы, а ежедневно применяют язык в речи и письме.",
+        founderP2: "Каждый модуль объясняется на русском и казахском языках, а домашние задания и промежуточные срезы фиксируют реальный прогресс для ученика и родителей.",
+        k7: "07 · До / После", h7: "Результаты и отзывы", p7: "Измеримые сдвиги по школьным оценкам, разговорной практике и баллам IELTS.",
+        reviews: [
+          ["Алина, мама ученика 6 класса", "До: путался во временах и делал домашку по 2 часа. После 3 месяцев: сам разбирает задания, оценка выросла с 3 до 5."],
+          ["Ерсултан, 11 класс · IELTS", "До: пробный тест 5.0, страх части Speaking. После 4 месяцев: итоговый IELTS 7.0 (Reading 7.5, Listening 7.5)."],
+          ["Мадина, проектный менеджер", "До: читала переписку со словарём, молчала на созвонах. После 5 месяцев: уверенно ведёт еженедельные статусы на B2."]
+        ],
+        k8: "08 · Тарифы и рассрочка", h8: "Стоимость обучения", p8: "Доступна рассрочка 0-0-6 и возврат остатка за непроведённые занятия по условиям договора.",
+        tariffs: [
+          { id: "base", name: "Самостоятельный + ИИ", price: 29000, list: ["Доступ к платформе 365 дней", "ИИ-учитель 24/7 на RU и KZ", "Словари и тесты по уровням", "Ежемесячный отчёт прогресса"] },
+          { id: "pro", featured: true, name: "Индивидуальный 1 на 1", price: 49000, list: ["8 уроков 1 на 1 в месяц", "ИИ-учитель 24/7 без ограничений", "Проверка домашних заданий", "Отчёт родителю каждый месяц"] },
+          { id: "ielts", name: "IELTS Интенсив", price: 69000, list: ["12 уроков 1 на 1 в месяц", "Разбор Writing Task 1 и Task 2", "Пробные Speaking с обратной связью", "План выхода на Band 6.5–8.0"] }
+        ],
+        cTariff: "Тариф", cMonths: "Срок (мес.)", cPay: "Оплата", payFull: "Полная оплата", payInst: "Рассрочка 6 мес.", cTotalLbl: "Итого",
+        perMo: "₸ / мес", totalWord: "₸ всего",
+        kMatch: "Подбор за 30 секунд", hMatch: "Подбор программы по 4 вопросам",
+        matchQs: [
+          ["1. Для кого обучение?", ["Ребёнок 3–4 класс", "Школьник 5–11 класс", "Подросток (IELTS)", "Взрослый"]],
+          ["2. Главная цель?", ["Школьные оценки и домашки", "Свободная речь", "IELTS Band 6.5–8.0", "Работа и переезд"]],
+          ["3. Текущий уровень?", ["С нуля (A1)", "Базовый (A2)", "Средний (B1)", "Выше среднего (B2+)"]],
+          ["4. Сколько готовы заниматься?", ["15–20 мин в день", "2 раза в неделю", "3 раза в неделю", "Интенсив каждый день"]]
+        ],
+        matchDone: "Рекомендуемая программа:", restart: "Пройти заново", applyRec: "Закрепить в заявке",
+        k9: "09 · Диагностика", h9: "Онлайн-тест уровня (12 вопросов)", p9: "После 12-го вопроса покажем ориентировочный уровень CEFR и закрепим его в заявке.",
+        testDone: "Ваш ориентировочный уровень:", scoreLbl: "Верных ответов:",
+        k10: "10 · FAQ", h10: "Вопросы и ответы",
+        faqs: [
+          ["С чего начать обучение?", "Оставьте заявку на бесплатную диагностику: определим уровень, уточним цель и подберём расписание."],
+          ["С какого класса принимаете школьников?", "С 3 по 11 класс — в соответствии со школьной программой Казахстана, плюс подготовка к экзаменам и IELTS."],
+          ["Объяснения есть на казахском и русском?", "Да, интерфейс, уроки и ИИ-помощник переключаются между русским и казахским языками в один клик."],
+          ["Как родитель контролирует прогресс?", "Раз в месяц приходит отчёт: посещаемость, выполненные домашние задания и баллы промежуточных срезов."],
+          ["Можно ли заниматься только с телефона?", "Да, платформа адаптирована под смартфон, планшет и компьютер без установки тяжёлых программ."],
+          ["Сколько времени нужно на домашние задания?", "В среднем 15–20 минут в день в интерактивном формате с мгновенным разбором ошибок."],
+          ["Что делать, если нужно перенести урок?", "Предупредите заранее до начала занятия — перенесём урок на свободное окно без потери оплаты."],
+          ["Есть ли рассрочка?", "Да, обучение можно оформить в рассрочку на 6 месяцев без переплаты."],
+          ["Как работает гарантия возврата?", "При отказе от продолжения возвращаем остаток средств за непроведённые занятия по условиям договора."],
+          ["Что делать, если прогресс не соответствует ожиданиям?", "Разберём сложные темы с преподавателем и скорректируем план. По договору отсутствие результата не считается нарушением при надлежащем оказании услуг, кроме случаев посещаемости от 90%, выполнения всех домашних заданий и сдачи промежуточного контроля не ниже 70%."]
+        ],
+        k11: "11 · Заявка", h11: "Оставьте заявку — перезвоним и подберём программу",
+        p11: "Разберём текущую цель, покажем платформу на русском или казахском и согласуем расписание.",
+        fName: "Имя", fPhone: "Телефон / WhatsApp (+7)", fWho: "Для кого обучение",
+        whoOpts: ["Для ребёнка (3–11 класс)", "Для подростка (IELTS)", "Для себя (взрослый)"],
+        fGoal: "Класс или цель", fTime: "Удобное время звонка",
+        timeOpts: ["Утром (09:00–12:00)", "Днём (12:00–17:00)", "Вечером (17:00–21:00)"],
+        fSubmit: "Отправить заявку",
+        errName: "Укажите имя (минимум 2 буквы).",
+        errPhone: "Введите корректный номер Казахстана в формате +7 7XX XXX XX XX.",
+        okLead: "Заявка сохранена. Открываем WhatsApp для быстрого подтверждения.",
+        footAddr: "Казахстан · онлайн-обучение по всему РК и миру",
+        footPolicy: "Политика конфиденциальности",
+        policyText: "Имя и номер телефона из формы используются только для обратной связи, диагностики уровня и подбора учебной программы LS Academy и не передаются третьим лицам.",
+        loginTitle: "Вход по коду доступа", loginName: "Фамилия и имя", loginCode: "Код доступа",
+        loginErr: "Введите имя и код доступа.",
+        loginOk: "Код сохранён в браузере."
       },
       kk: {
-        nav: ["Ағылшын тілі", "IELTS-ке дайындық", "Мектеп курсы 3–11"],
-        engMenu: ["Ересектерге арналған ағылшын", "Жасөспірімдерге арналған ағылшын", "Балаларға арналған ағылшын"],
-        subnav: ["Оқу бағдарламасы", "Онлайн-платформа", "Оқуды ұйымдастыру", "Мұғалімдер", "Пікірлер", "Құны", "Сұрақ-жауап"],
-        pickTop: "Курс таңдау",
-        testTop: "Онлайн-тест",
-        login: "Кіру",
-        back: "← Басты бетке",
-        badge: "Онлайн оқыту",
-        titleTop: "Ағылшын тілі онлайн",
-        titleAccent: "LS Academy-де",
-        sub: "LS Academy платформасында мұғаліммен және ЖИ-мен жеке сабақтар. Мақсатыңыз бен деңгейіңізге сай бағдарлама таңдаймыз.",
-        stats: [["365", "күн бағдарлама"], ["1-ге 1", "ЖИ-мұғаліммен"], ["3–11", "сыныптар мен IELTS"]],
-        apply: "Өтінім қалдыру",
-        program: "Бағдарлама таңдау",
-        mini: "LS Academy сабақтары",
-        tName: "Ляззат Серикбаевна",
-        tRole: "Академиялық жетекші",
-        progTitle: "Бағдарламаны таңдаңыз",
-        progs: ["Ересектерге арналған ағылшын", "Жасөспірімдерге арналған ағылшын", "Балаларға арналған ағылшын", "IELTS-ке дайындық"],
-               faqTitle: "Сұрақ-жауап",
-        faqs: [
-          [
-            "Оқуды неден бастау керек?",
-            [
-              "Тегін диагностикадан бастаңыз. Мақсатыңызды талқылап, деңгейіңізді анықтаймыз және жеке онлайн-сабақтар бағдарламасын таңдаймыз."
-            ]
-          ],
-          [
-            "Менің деңгейімді қалай анықтауға болады?",
-            [
-              "Оқуды бастамас бұрын диагностикадан өтіңіз. Ол қазіргі деңгейіңізді анықтап, лайықты бағдарламаны таңдауға көмектеседі. Егер ағылшын тілін бұрын оқыған болсаңыз, мектепке хабарласқанда бұл туралы айтыңыз."
-            ]
-          ],
-          [
-            "Егер прогресс күткендей болмаса, не істеу керек?",
-            [
-              "Қиындықтарды мұғаліммен және мектеппен талқылаңыз: қай тақырыптарға қосымша жұмыс керек екенін бірге қарастырамыз.",
-              "Шартта көзделген: қызметтер тиісті деңгейде көрсетілген жағдайда компания прогрестің болмауына немесе жеткіліксіз болуына жауапты емес. Қалаған нәтиженің болмауы міндеттемелерді тиісінше орындамау болып саналмайды, тек оқушы сабақтардың кемінде 90%-ына қатысып, барлық үй тапсырмаларын уақытылы әрі толық орындаған және бағдарламада қарастырылған әрбір аралық бақылаудан кемінде 70% нәтижемен өткен жағдайларды қоспағанда."
-            ]
-          ]
+        metaTitle: "LS Academy by Lyazzat Serikbayevna — 3–11 сыныптар, IELTS және ересектерге ағылшын тілі онлайн",
+        metaDesc: "LS Academy платформасында мұғаліммен және 24/7 ЖИ-тренажермен жеке онлайн сабақтар: 3–11 сыныптар, IELTS Band 5.5–8.0 және ересектер курсы.",
+        m1: "Ағылшын тілі", m2: "IELTS-ке дайындық", m3: "Мектеп курсы 3–11",
+        bPick: "Курс таңдау", bTest: "Онлайн-тест", bLogin: "Кіру",
+        s1: "Оқу бағдарламасы", s2: "Онлайн-платформа", s3: "Оқуды ұйымдастыру",
+        s4: "Мұғалімдер", s5: "Пікірлер", s6: "Құны", s7: "Сұрақ-жауап",
+        heroBadge: "Онлайн оқыту",
+        heroTitle: "Ағылшын тілі онлайн LS Academy-де",
+        heroSub: "LS Academy платформасында мұғаліммен және ЖИ-мен жеке сабақтар. Мақсатыңыз бен деңгейіңізге сай бағдарлама таңдаймыз.",
+        pair: "1-ге 1", st1: "күн бағдарлама", st2: "ЖИ-мұғаліммен", st3: "сыныптар мен IELTS",
+        ctaLead: "Өтінім қалдыру", ctaProg: "Бағдарлама таңдау",
+        miniCap: "LS Academy сабақтары", leaderName: "Ляззат Серикбаевна", leaderRole: "Академиялық жетекші",
+        k1: "01 · Бағдарламалар", h1: "Бағдарламаны таңдаңыз", p1: "Мерзімі, сабақ форматы, прогресті бақылау және айлық құны бірден көрінеді.",
+        programs: [
+          { name: "Ересектерге арналған ағылшын", desc: "Жұмыс, қоңыраулар, саяхат және көшу үшін тілдік кедергісіз еркін сөйлеу.", term: "3–12 ай", format: "Аптасына 2 сабақ + ЖИ 24/7", price: "39 000 ₸ / ай" },
+          { name: "Жасөспірімдерге арналған ағылшын", desc: "Сенімді жазу, сөйлеу, мектеп жобалары және ЖОО-ға түсуге мықты негіз.", term: "4–9 ай", format: "Аптасына 2 сабақ + ЖИ 24/7", price: "35 000 ₸ / ай" },
+          { name: "Балаларға арналған ағылшын", desc: "3–11 сыныптарға түсінікті сабақтар: үй тапсырмасы, сөздік және қазақша/орысша қолдау.", term: "3–9 ай", format: "Аптасына 2 сабақ + ЖИ 24/7", price: "29 000 ₸ / ай" },
+          { name: "IELTS-ке дайындық", desc: "Listening, Reading, Writing және Speaking бойынша Band 5.5–8.0 жүйелі дайындық.", term: "3–6 ай", format: "Аптасына 3 сабақ + сынақ", price: "49 000 ₸ / ай" }
         ],
- outEmpty: "Деңгей мен тақырыпты таңдап, сабақты бастаңыз.",
-        wait: "ЖИ жауап дайындап жатыр..."
+        k2: "02 · Нәтижені бақылау", h2: "Оқу қалай өтеді", p2: "Ата-ана мен оқушы әр кезеңде өтілген тақырыпты, қателерді және келесі бақылау күнін көріп отырады.",
+        process: [
+          ["Деңгей диагностикасы", "15 минутта грамматика, сөздік қор және мәтін түсіну деңгейін анықтаймыз."],
+          ["Жеке жоспар", "Апталық тақырыптар мен 4, 12 және 36 аптаға нақты мақсат бекітеміз."],
+          ["1-ге 1 сабақтар", "Топты күтпей, оқушының өз қарқынымен жеке жұмыс."],
+          ["24/7 ЖИ тәжірибесі", "Қазақ және орыс тілдеріндегі түсіндіру, дыбыстау және күнделікті диалогтар."],
+          ["Тексерілетін үй жұмысы", "Әр жауап «қалай жазылды → қалай табиғи → неге» үлгісімен талданады."],
+          ["Ата-анаға есеп", "Ай сайын қатысу, үй тапсырмалары және аралық бақылау нәтижесі жіберіледі."]
+        ],
+        k3: "03 · Платформа", h3: "LS Academy онлайн-платформасы", p3: "Барлығы телефон мен компьютердегі бір жеке кабинетте — чаттарда файл іздемейсіз.",
+        platform: [
+          ["Жеке кабинет", "Қолжетімділік кодымен кіру, прогресс пен таңдалған тіл сақталады."],
+          ["Сабақ кестесі", "Ыңғайлы күнтізбе және сабақ алдындағы еске салу."],
+          ["Прогресс шкаласы", "365 күн ішіндегі өтілген сабақтар мен бақылау динамикасы."],
+          ["Модуль сөздіктері", "Сабақ сөздері қазақша және орысша аудармасымен, тірі сөйлемдерде."],
+          ["Тесттер мен бақылау", "70%-дан жоғары меңгеру шегі бар тұрақты тексеру."],
+          ["Сабақ жазбалары", "Күрделі тақырыптарды кез келген уақытта қайта қарау мүмкіндігі."]
+        ],
+        k4: "04 · Деңгей бойынша бағдарлама", h4: "Әр кезеңнен кейін оқушы не біледі", p4: "CEFR A1–C1 шкаласы және IELTS Band 5.5–8.0 бойынша нақты дағдылар.",
+        levels: [
+          ["A1 · Beginner", "Өзін таныстырады, Present Simple сөйлемдерін құрайды және қарапайым диалогты түсінеді."],
+          ["A2 · Elementary", "Саяхатта, дүкен мен кафеде сөйлеседі, өткен шақ пен жоспарларын айтады."],
+          ["B1 · Intermediate", "Оқу мен жұмыс тақырыбында сөйлеседі, хат жазады және өз ойын дәлелдейді."],
+          ["B2 · Upper-Intermediate", "Күрделі тақырыптарды еркін талқылайды, Conditionals пен Passive Voice қолданады."],
+          ["C1 · Advanced", "Академиялық және іскерлік стильде кідіріссіз дәл сөйлейді."],
+          ["IELTS Band 5.5–8.0", "4 модуль форматын, таймингті, Task 1/2 құрылымын және бағалау критерийлерін меңгереді."]
+        ],
+        k5: "05 · Команда", h5: "Мұғалімдер мен әдістеме", p5: "Мұғаліммен тікелей талдау ЖИ-тренажердегі күнделікті тәжірибемен ұштасады.",
+        teachers: [
+          { ini: "LS", photo: "teacher.jpg.png", name: "Ляззат Серикбаевна", exp: "10+ жыл тәжірибе · C2", spec: "Академиялық жетекші, 3–11 сынып және IELTS бағдарламасы", cert: "TESOL · IELTS Academic Method" },
+          { ini: "АМ", name: "Айгерім М.", exp: "7 жыл тәжірибе · C1", spec: "3–11 сынып бағдарламасы және сөйлеу кедергісін жою", cert: "CELTA · Young Learners" },
+          { ini: "ДК", name: "Данияр Қ.", exp: "8 жыл тәжірибе · C2", spec: "IELTS Writing & Speaking, ересектерге іскерлік ағылшын", cert: "IELTS 8.5 · TKT Modules 1–3" }
+        ],
+        k6: "06 · Негізін қалаушы туралы",
+        founderP1: "LS Academy академиялық жетекшісі және бағдарлама авторы. 3–11 сынып оқушылары, IELTS тапсырушылар және ересектер кесте жаттамай, тілді күн сайын сөйлеу мен жазуда қолданатын жүйе құрды.",
+        founderP2: "Әр модуль қазақ және орыс тілдерінде түсіндіріледі, ал үй тапсырмалары мен аралық бақылаулар нақты нәтижені көрсетеді.",
+        k7: "07 · Дейін / Кейін", h7: "Нәтижелер мен пікірлер", p7: "Мектеп бағалары, сөйлеу тәжірибесі және IELTS балдары бойынша нақты өсім.",
+        reviews: [
+          ["Алина, 6-сынып оқушысының анасы", "Дейін: шақтарды шатастырып, үй жұмысын 2 сағат жасайтын. 3 айдан кейін: өзі орындайды, бағасы 3-тен 5-ке өсті."],
+          ["Ерсұлтан, 11-сынып · IELTS", "Дейін: сынақ тесті 5.0, Speaking бөлімінен қорқу. 4 айдан кейін: қорытынды IELTS 7.0 (Reading 7.5, Listening 7.5)."],
+          ["Мадина, жоба менеджері", "Дейін: хаттарды сөздікпен оқып, кездесуде үнсіз отыратын. 5 айдан кейін: апталық есепті B2 деңгейінде еркін жүргізеді."]
+        ],
+        k8: "08 · Тарифтер мен бөліп төлеу", h8: "Оқу құны", p8: "0-0-6 бөліп төлеу және шарт талаптарына сай өткізілмеген сабақтардың қалдығын қайтару қарастырылған.",
+        tariffs: [
+          { id: "base", name: "Өздігінен + ЖИ", price: 29000, list: ["Платформаға 365 күн қолжетімділік", "Қазақша және орысша 24/7 ЖИ-мұғалім", "Деңгейлік сөздіктер мен тесттер", "Ай сайынғы прогресс есебі"] },
+          { id: "pro", featured: true, name: "Жеке 1-ге 1", price: 49000, list: ["Айына 8 жеке 1-ге 1 сабақ", "Шектеусіз 24/7 ЖИ-мұғалім", "Үй тапсырмасын тексеру", "Ата-анаға ай сайынғы есеп"] },
+          { id: "ielts", name: "IELTS Интенсив", price: 69000, list: ["Айына 12 жеке 1-ге 1 сабақ", "Writing Task 1 және Task 2 талдау", "Кері байланысы бар сынақ Speaking", "Band 6.5–8.0 шығу жоспары"] }
+        ],
+        cTariff: "Тариф", cMonths: "Мерзім (ай)", cPay: "Төлем түрі", payFull: "Толық төлем", payInst: "6 айға бөліп төлеу", cTotalLbl: "Барлығы",
+        perMo: "₸ / ай", totalWord: "₸ барлығы",
+        kMatch: "30 секундта таңдау", hMatch: "4 сұрақ бойынша бағдарлама таңдау",
+        matchQs: [
+          ["1. Оқу кімге арналған?", ["3–4 сынып баласы", "5–11 сынып оқушысы", "Жасөспірім (IELTS)", "Ересек"]],
+          ["2. Негізгі мақсат?", ["Мектеп бағасы мен үй жұмысы", "Еркін сөйлеу", "IELTS Band 6.5–8.0", "Жұмыс және көшу"]],
+          ["3. Қазіргі деңгей?", ["Нөлден (A1)", "Базалық (A2)", "Орташа (B1)", "Ортадан жоғары (B2+)"]],
+          ["4. Қанша уақыт бөле аласыз?", ["Күніне 15–20 мин", "Аптасына 2 рет", "Аптасына 3 рет", "Күн сайын интенсив"]]
+        ],
+        matchDone: "Ұсынылатын бағдарлама:", restart: "Қайта өту", applyRec: "Өтінімге қосу",
+        k9: "09 · Диагностика", h9: "Деңгейді анықтау тесті (12 сұрақ)", p9: "12-сұрақтан кейін шамамен CEFR деңгейіңізді көрсетіп, өтінімге тіркейміз.",
+        testDone: "Шамамен деңгейіңіз:", scoreLbl: "Дұрыс жауап:",
+        k10: "10 · FAQ", h10: "Жиі қойылатын сұрақтар",
+        faqs: [
+          ["Оқуды неден бастау керек?", "Тегін диагностикаға өтінім қалдырыңыз: деңгейіңізді анықтап, мақсат пен кестені келісеміз."],
+          ["Оқушыларды нешінші сыныптан қабылдайсыздар?", "3-тен 11-сыныпқа дейін — Қазақстан мектеп бағдарламасына сай, сонымен бірге емтихан мен IELTS дайындығы бар."],
+          ["Түсіндіру қазақ және орыс тілдерінде бар ма?", "Иә, интерфейс, сабақтар және ЖИ-көмекші бір батырмамен қазақша және орысша ауысады."],
+          ["Ата-ана прогресті қалай бақылайды?", "Айына бір рет қатысу, орындалған үй тапсырмалары және аралық бақылау балы туралы есеп келеді."],
+          ["Тек телефоннан оқуға бола ма?", "Иә, платформа смартфон, планшет және компьютерге толық бейімделген."],
+          ["Үй тапсырмасына қанша уақыт кетеді?", "Орта есеппен күніне 15–20 минут, қателер бірден талданады."],
+          ["Сабақты ауыстыру қажет болса ше?", "Сабақ басталғанға дейін алдын ала ескертсеңіз, төлем сақтала отырып басқа уақытқа ауыстырамыз."],
+          ["Бөліп төлеу бар ма?", "Иә, оқу ақысын артық төлемсіз 6 айға бөліп төлеуге болады."],
+          ["Қаражатты қайтару кепілдігі қалай жұмыс істейді?", "Оқуды тоқтатқан жағдайда шарт талаптарына сай өткізілмеген сабақтардың қалдығы қайтарылады."],
+          ["Егер прогресс күткендей болмаса, не істеу керек?", "Қиын тақырыптарды мұғаліммен талдап, жоспарды түзетеміз. Шарт бойынша қызмет тиісті деңгейде көрсетілсе, қалаған нәтиженің болмауы бұзушылық болып саналмайды (тек сабаққа қатысу 90%+, барлық үй тапсырмасы толық орындалуы және аралық бақылау 70%+ болған жағдайлардан басқа)."]
+        ],
+        k11: "11 · Өтінім", h11: "Өтінім қалдырыңыз — хабарласып, бағдарлама таңдаймыз",
+        p11: "Мақсатыңызды талқылап, платформаны қазақ немесе орыс тілінде көрсетеміз және кесте келісеміз.",
+        fName: "Есіміңіз", fPhone: "Телефон / WhatsApp (+7)", fWho: "Оқу кімге арналған",
+        whoOpts: ["Балаға (3–11 сынып)", "Жасөспірімге (IELTS)", "Өзіме (ересек)"],
+        fGoal: "Сынып немесе мақсат", fTime: "Қоңырауға ыңғайлы уақыт",
+        timeOpts: ["Таңертең (09:00–12:00)", "Күндіз (12:00–17:00)", "Кешке (17:00–21:00)"],
+        fSubmit: "Өтінім жіберу",
+        errName: "Есіміңізді енгізіңіз (кемінде 2 әріп).",
+        errPhone: "Қазақстан нөмірін +7 7XX XXX XX XX форматында енгізіңіз.",
+        okLead: "Өтінім сақталды. Жылдам растау үшін WhatsApp ашылуда.",
+        footAddr: "Қазақстан · бүкіл ел және әлем бойынша онлайн оқыту",
+        footPolicy: "Құпиялылық саясаты",
+        policyText: "Формадағы есім мен телефон нөмірі тек кері байланыс, деңгей диагностикасы және LS Academy бағдарламасын таңдау үшін қолданылады, үшінші тұлғаларға берілмейді.",
+        loginTitle: "Қолжетімділік кодымен кіру", loginName: "Тегі мен аты", loginCode: "Қолжетімділік коды",
+        loginErr: "Есіміңіз бен кодты енгізіңіз.",
+        loginOk: "Код браузерде сақталды."
       }
     };
 
-    let lang = "ru";
-    let lastTask = "";
-    let activeProg = 0;
+    const QUIZ = [
+      ["She ___ to school every day.", ["go", "goes", "going", "gone"], 1],
+      ["There ___ two books on the desk.", ["is", "am", "are", "be"], 2],
+      ["Yesterday we ___ a great film.", ["watch", "watched", "watching", "watches"], 1],
+      ["I have lived in Astana ___ 2021.", ["for", "since", "during", "from"], 1],
+      ["If it rains tomorrow, we ___ at home.", ["stay", "stayed", "will stay", "would stay"], 2],
+      ["This exercise is ___ than the previous one.", ["easy", "easier", "easiest", "more easy"], 1],
+      ["He suggested ___ a short break.", ["take", "to take", "taking", "took"], 2],
+      ["The report ___ by the manager yesterday.", ["wrote", "was written", "is written", "has written"], 1],
+      ["If I ___ more time, I would learn Spanish too.", ["have", "had", "will have", "am having"], 1],
+      ["She speaks English fluently, ___ she?", ["does", "doesn't", "isn't", "hasn't"], 1],
+      ["By next June, they ___ the course.", ["finish", "finished", "will have finished", "are finishing"], 2],
+      ["Not only ___ late, but he also forgot the slides.", ["he arrived", "did he arrive", "he did arrive", "arrived he"], 1]
+    ];
+
+    let lang = localStorage.getItem("lsa_lang") || "ru";
+    if (!DATA[lang]) lang = "ru";
+    let progIdx = 2;
+    let mStep = 0;
+    let mAnswers = [];
+    let qStep = 0;
+    let qScore = 0;
+
     const $ = id => document.getElementById(id);
+    const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
-    function openApp(presetLevel, presetTopic) {
-      if (presetLevel) $("level").value = presetLevel;
-      if (presetTopic) $("topic").value = presetTopic;
-      document.body.classList.add("in-app");
-      $("btnBack").style.display = "inline-block";
-      const name = localStorage.getItem("ls_name") || "";
-      const code = localStorage.getItem("course_code") || "";
-      $("studentBadge").textContent = [name, code].filter(Boolean).join(" · ");
-    }
-
-    function openByProgram(idx) {
-      if (idx === 0) {
-        $("grade").value = "0";
-        openApp("A2", "General English");
-      } else if (idx === 1) {
-        $("grade").value = "8";
-        openApp("A2", "Teen English");
-      } else if (idx === 2) {
-        $("grade").value = "4";
-        openApp("A1", "Kids English");
-      } else {
-        $("grade").value = "0";
-        openApp("B1", "IELTS Speaking Part 1");
-      }
-    }
-
-    function renderUI() {
-      const c = T[lang];
-      $("topLinks").innerHTML =
-        `<div class="dd" id="engDd">` +
-          `<a id="engToggle">${c.nav.at(0)} ▾</a>` +
-          `<div class="dd-menu">` +
-            c.engMenu.map((label, idx) => `<button type="button" data-eng="${idx}">${label}</button>`).join("") +
-          `</div>` +
+    function renderPrograms() {
+      const d = DATA[lang];
+      $("progTabs").innerHTML = d.programs.map((p, i) =>
+        `<button type="button" class="prog-tab${i === progIdx ? " active" : ""}" data-pi="${i}">${p.name}</button>`
+      ).join("");
+      const cur = d.programs.at(progIdx);
+      $("progDetail").innerHTML =
+        `<div>` +
+          `<h3 style="margin:0 0 8px;font-size:20px">${cur.name}</h3>` +
+          `<p style="margin:0;color:#cbd5e1;font-size:14.5px">${cur.desc}</p>` +
+          `<div class="meta-row"><span class="chip">${cur.term}</span><span class="chip">${cur.format}</span></div>` +
         `</div>` +
-        `<a data-nav="1">${c.nav.at(1)}</a>` +
-        `<a data-nav="2">${c.nav.at(2)}</a>`;
-
-      $("engToggle").onclick = e => {
-        e.stopPropagation();
-        $("engDd").classList.toggle("open");
-      };
-      $("topLinks").querySelectorAll("[data-eng]").forEach(btn => {
-        btn.onclick = () => {
-          const idx = Number(btn.dataset.eng);
-          $("engDd").classList.remove("open");
-          activeProg = idx;
-          renderUI();
-          openByProgram(idx);
+        `<div style="text-align:right">` +
+          `<div class="price-big">${cur.price}</div>` +
+          `<a href="#lead" class="btn btn-gold">${d.ctaLead}</a>` +
+        `</div>`;
+      $("progTabs").querySelectorAll("[data-pi]").forEach(b => {
+        b.onclick = () => {
+          progIdx = Number(b.dataset.pi);
+          renderPrograms();
         };
       });
-      $("topLinks").querySelectorAll("[data-nav]").forEach(a => {
-        a.onclick = () => {
-          $("engDd").classList.remove("open");
-          if (Number(a.dataset.nav) === 1) {
-            activeProg = 3;
-            renderUI();
-            openByProgram(3);
-          } else {
-            $("grade").value = "5";
-            openApp("A2", "School English");
-          }
-        };
-      });
-
-           $("subLinks").innerHTML = c.subnav.map((x, idx) =>
-        idx === c.subnav.length - 1
-          ? `<a href="#faqSec">${x}</a>`
-          : `<a href="${WA}" target="_blank" rel="noopener noreferrer">${x}</a>`
-      ).join("");
-      $("faqTitle").textContent = c.faqTitle;
-      $("faqList").innerHTML = c.faqs.map((item, idx) =>
-        `<details class="faq-item"${idx === 0 ? " open" : ""}>` +
-          `<summary>${item.at(0)}</summary>` +
-          `<div class="faq-body">${item.at(1).map(p => `<p>${p}</p>`).join("")}</div>` +
-        `</details>`
-      ).join("");
-
-      $("btnPickTop").textContent = c.pickTop;
-      $("btnTestTop").textContent = c.testTop;
-      $("btnLogin").textContent = c.login;
-      $("btnBack").textContent = c.back;
-      $("heroBadge").textContent = c.badge;
-      $("heroTitle").innerHTML = `${c.titleTop} <span>${c.titleAccent}</span>`;
-      $("heroSub").textContent = c.sub;
-      $("heroStats").innerHTML = c.stats.map(s => `<div class="stat"><b>${s.at(0)}</b><span>${s.at(1)}</span></div>`).join("");
-      $("btnApply").textContent = c.apply;
-      $("btnProgram").textContent = c.program;
-      $("miniCap").textContent = c.mini;
-      $("teacherName").textContent = c.tName;
-      $("teacherRole").textContent = c.tRole;
-
-      const icons = ["👤", "🎓", "😊", "📄"];
-      $("progTitle").textContent = c.progTitle;
-      $("progGrid").innerHTML = c.progs.map((label, idx) =>
-        `<button type="button" class="prog-card${idx === activeProg ? " active" : ""}" data-prog="${idx}">` +
-          `<span class="prog-check">✓</span>` +
-          `<span class="prog-left"><span class="prog-ico">${icons.at(idx)}</span><span>${label}</span></span>` +
-          `<span class="prog-arrow">›</span>` +
-        `</button>`
-      ).join("");
-      $("progGrid").querySelectorAll("[data-prog]").forEach(card => {
-        card.onclick = () => {
-          const idx = Number(card.dataset.prog);
-          const already = idx === activeProg;
-          activeProg = idx;
-          renderUI();
-          if (already) openByProgram(idx);
-        };
-      });
-
-      if (!lastTask) $("output").textContent = c.outEmpty;
     }
 
-    document.addEventListener("click", () => {
-      const dd = $("engDd");
-      if (dd) dd.classList.remove("open");
-    });
+    function updateCalc() {
+      const d = DATA[lang];
+      const t = d.tariffs.find(x => x.id === $("calcTariff").value) || d.tariffs.at(0);
+      const months = Number($("calcMonths").value) || 1;
+      const discount = months >= 12 ? 0.85 : months >= 6 ? 0.9 : months >= 3 ? 0.95 : 1;
+      const total = Math.round((t.price * months * discount) / 100) * 100;
+      $("calcResult").textContent = $("calcPay").value === "inst"
+        ? `${fmt(total / 6)} ${d.perMo}`
+        : `${fmt(total)} ${d.totalWord}`;
+    }
 
-    document.querySelectorAll("[data-lang]").forEach(b => {
-      b.onclick = () => {
-        lang = b.dataset.lang;
-        document.querySelectorAll("[data-lang]").forEach(x => x.classList.toggle("active", x === b));
-        renderUI();
-      };
-    });
-
-    $("btnBack").onclick = () => {
-      document.body.classList.remove("in-app");
-      $("btnBack").style.display = "none";
-    };
-    $("btnPickTop").onclick = () => openByProgram(activeProg);
-    $("btnTestTop").onclick = () => openByProgram(activeProg);
-    $("btnProgram").onclick = () => openByProgram(activeProg);
-    $("btnApply").onclick = () => window.open(WA, "_blank", "noopener,noreferrer");
-    $("btnLogin").onclick = () => $("loginModal").classList.add("open");
-    $("mClose").onclick = () => $("loginModal").classList.remove("open");
-
-    $("inCode").oninput = () => {
-      const m = $("inCode").value.trim().match(/^(\d{4})(\d{2})(\d{2})-/);
-      if (!m) {
-        $("codeStatus").textContent = "";
+    function renderMatcher() {
+      const d = DATA[lang];
+      const box = $("matcherBox");
+      if (mStep >= d.matchQs.length) {
+        const recIdx = mAnswers.includes(2) ? 3 : mAnswers.at(0) === 3 ? 0 : mAnswers.at(0) === 0 ? 2 : 1;
+        const recName = d.programs.at(recIdx).name;
+        box.innerHTML =
+          `<div style="font-size:14px;color:var(--muted)">${d.matchDone}</div>` +
+          `<div style="font-size:22px;font-weight:900;color:var(--gold);margin:6px 0 14px">${recName}</div>` +
+          `<div style="display:flex;gap:10px;flex-wrap:wrap">` +
+            `<button type="button" class="btn btn-gold" id="useMatch">${d.applyRec}</button>` +
+            `<button type="button" class="btn btn-dark" id="resetMatch">${d.restart}</button>` +
+          `</div>`;
+        $("useMatch").onclick = () => {
+          $("fGoal").value = recName;
+          progIdx = recIdx;
+          renderPrograms();
+          $("lead").scrollIntoView({ behavior: "smooth" });
+        };
+        $("resetMatch").onclick = () => {
+          mStep = 0;
+          mAnswers = [];
+          renderMatcher();
+        };
         return;
       }
-      const end = Date.UTC(Number(m.at(1)), Number(m.at(2)) - 1, Number(m.at(3)));
-      const now = new Date();
-      const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-      const left = Math.round((end - today) / 86400000);
-      $("codeStatus").textContent = left < 0
-        ? "Срок кода истёк"
-        : `Осталось дней: ${left} (до ${m.at(3)}.${m.at(2)}.${m.at(1)})`;
+      const q = d.matchQs.at(mStep);
+      box.innerHTML =
+        `<div style="font-size:16px;font-weight:800">${q.at(0)}</div>` +
+        `<div class="quiz-opts">${q.at(1).map((opt, idx) => `<button type="button" class="quiz-opt" data-mo="${idx}">${opt}</button>`).join("")}</div>`;
+      box.querySelectorAll("[data-mo]").forEach(btn => {
+        btn.onclick = () => {
+          mAnswers.push(Number(btn.dataset.mo));
+          mStep += 1;
+          renderMatcher();
+        };
+      });
+    }
+
+    function renderQuiz() {
+      const d = DATA[lang];
+      const box = $("quizBox");
+      if (qStep >= QUIZ.length) {
+        const lvl = qScore <= 3 ? "A1" : qScore <= 6 ? "A2" : qScore <= 9 ? "B1" : qScore <= 11 ? "B2" : "C1";
+        $("attachedLevel").style.display = "inline-flex";
+        $("attachedLevel").textContent = `${d.testDone} ${lvl} (${qScore}/${QUIZ.length})`;
+        if (!$("fGoal").value) $("fGoal").value = `CEFR ${lvl}`;
+        box.innerHTML =
+          `<div style="font-size:14px;color:var(--muted)">${d.testDone}</div>` +
+          `<div style="font-size:26px;font-weight:900;color:var(--gold);margin:6px 0">${lvl}</div>` +
+          `<div style="font-size:14px;color:#cbd5e1;margin-bottom:14px">${d.scoreLbl} ${qScore} / ${QUIZ.length}</div>` +
+          `<div style="display:flex;gap:10px;flex-wrap:wrap">` +
+            `<a href="#lead" class="btn btn-gold">${d.ctaLead}</a>` +
+            `<button type="button" class="btn btn-dark" id="resetQuiz">${d.restart}</button>` +
+          `</div>`;
+        $("resetQuiz").onclick = () => {
+          qStep = 0;
+          qScore = 0;
+          renderQuiz();
+        };
+        return;
+      }
+      const item = QUIZ.at(qStep);
+      box.innerHTML =
+        `<div style="font-size:12px;color:var(--gold);font-weight:800;margin-bottom:4px">${qStep + 1} / ${QUIZ.length}</div>` +
+        `<div style="font-size:17px;font-weight:800">${item.at(0)}</div>` +
+        `<div class="quiz-opts">${item.at(1).map((opt, idx) => `<button type="button" class="quiz-opt" data-qo="${idx}">${opt}</button>`).join("")}</div>`;
+      box.querySelectorAll("[data-qo]").forEach(btn => {
+        btn.onclick = () => {
+          if (Number(btn.dataset.qo) === item.at(2)) qScore += 1;
+          qStep += 1;
+          renderQuiz();
+        };
+      });
+    }
+
+    function applyLang() {
+      const d = DATA[lang];
+      document.documentElement.lang = lang;
+      document.title = d.metaTitle;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute("content", d.metaDesc);
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (d[key]) el.textContent = d[key];
+      });
+      $("heroTitle").innerHTML = d.heroTitle;
+      $("statPair").textContent = d.pair;
+      document.querySelectorAll("[data-lang]").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+      });
+
+      $("processGrid").innerHTML = d.process.map((it, i) =>
+        `<article class="card"><span class="sec-kicker">0${i + 1}</span><h3>${it.at(0)}</h3><p>${it.at(1)}</p></article>`
+      ).join("");
+      $("platformGrid").innerHTML = d.platform.map(it =>
+        `<article class="card"><h3>${it.at(0)}</h3><p>${it.at(1)}</p></article>`
+      ).join("");
+      $("levelsGrid").innerHTML = d.levels.map(it =>
+        `<article class="card"><h3 style="color:var(--gold)">${it.at(0)}</h3><p>${it.at(1)}</p></article>`
+      ).join("");
+      $("teachersGrid").innerHTML = d.teachers.map(t =>
+        `<article class="card">` +
+          `<div class="avatar">${t.photo ? `<img src="${t.photo}" alt="${t.name}">` : t.ini}</div>` +
+          `<h3>${t.name}</h3>` +
+          `<p style="color:var(--gold);font-weight:700;margin-bottom:6px">${t.exp}</p>` +
+          `<p style="margin-bottom:6px">${t.spec}</p>` +
+          `<p style="font-size:12px;color:var(--muted)">${t.cert}</p>` +
+        `</article>`
+      ).join("");
+      $("reviewsGrid").innerHTML = d.reviews.map(r =>
+        `<article class="card"><h3>${r.at(0)}</h3><p>${r.at(1)}</p></article>`
+      ).join("");
+      $("tariffsGrid").innerHTML = d.tariffs.map(t =>
+        `<article class="card tariff${t.featured ? " featured" : ""}">` +
+          `<h3>${t.name}</h3>` +
+          `<div class="price-big">${fmt(t.price)} ${d.perMo}</div>` +
+          `<ul>${t.list.map(li => `<li>${li}</li>`).join("")}</ul>` +
+          `<a href="#lead" class="btn ${t.featured ? "btn-gold" : "btn-dark"}" style="margin-top:auto">${d.ctaLead}</a>` +
+        `</article>`
+      ).join("");
+      const prevTariff = $("calcTariff").value || "pro";
+      $("calcTariff").innerHTML = d.tariffs.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
+      $("calcTariff").value = prevTariff;
+      $("fWho").innerHTML = d.whoOpts.map(o => `<option>${o}</option>`).join("");
+      $("fTime").innerHTML = d.timeOpts.map(o => `<option>${o}</option>`).join("");
+      $("faqList").innerHTML = d.faqs.map((f, i) =>
+        `<details class="faq-item"${i === 0 ? " open" : ""}><summary>${f.at(0)}</summary><div class="faq-body">${f.at(1)}</div></details>`
+      ).join("");
+
+      renderPrograms();
+      updateCalc();
+      renderMatcher();
+      renderQuiz();
+    }
+
+    document.querySelectorAll("[data-lang]").forEach(btn => {
+      btn.onclick = () => {
+        lang = btn.getAttribute("data-lang");
+        localStorage.setItem("lsa_lang", lang);
+        applyLang();
+      };
+    });
+    document.querySelectorAll("[data-pick]").forEach(a => {
+      a.addEventListener("click", () => {
+        progIdx = Number(a.getAttribute("data-pick"));
+        renderPrograms();
+      });
+    });
+
+    $("burgerBtn").onclick = () => $("mobileDrawer").classList.toggle("open");
+    $("mobileDrawer").querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => $("mobileDrawer").classList.remove("open"));
+    });
+
+    ["calcTariff", "calcMonths", "calcPay"].forEach(id => {
+      $(id).addEventListener("change", updateCalc);
+    });
+
+    $("leadForm").onsubmit = e => {
+      e.preventDefault();
+      const d = DATA[lang];
+      const name = $("fName").value.trim();
+      const digits = $("fPhone").value.replace(/\D/g, "");
+      const validKz = digits.length === 11 && (digits.startsWith("77") || digits.startsWith("87"));
+      $("leadErr").textContent = "";
+      $("leadOk").textContent = "";
+      if (name.length < 2) {
+        $("leadErr").textContent = d.errName;
+        return;
+      }
+      if (!validKz) {
+        $("leadErr").textContent = d.errPhone;
+        return;
+      }
+      const normPhone = "+7" + digits.slice(1);
+      const text = [
+        "LS Academy — заявка",
+        "Имя: " + name,
+        "Телефон: " + normPhone,
+        "Для кого: " + $("fWho").value,
+        "Цель / класс: " + ($("fGoal").value.trim() || "—"),
+        "Время: " + $("fTime").value
+      ].join("\n");
+      $("leadOk").textContent = d.okLead;
+      window.open(WA_URL + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
     };
 
+    $("openLogin").onclick = () => $("loginModal").classList.add("open");
+    $("closeLogin").onclick = () => $("loginModal").classList.remove("open");
     $("loginForm").onsubmit = e => {
       e.preventDefault();
-      const full = [$("inLast").value.trim(), $("inFirst").value.trim()].filter(Boolean).join(" ");
-      const code = $("inCode").value.trim().toUpperCase();
-      if (!full || !code) {
-        $("loginErr").textContent = "Заполните фамилию, имя и код.";
+      const d = DATA[lang];
+      const n = $("lName").value.trim();
+      const c = $("lCode").value.trim().toUpperCase();
+      $("lErr").textContent = "";
+      $("lStatus").textContent = "";
+      if (!n || !c) {
+        $("lErr").textContent = d.loginErr;
         return;
       }
-      localStorage.setItem("ls_name", full);
-      localStorage.setItem("course_code", code);
-      $("loginModal").classList.remove("open");
-      openByProgram(activeProg);
+      localStorage.setItem("ls_name", n);
+      localStorage.setItem("course_code", c);
+      $("lStatus").textContent = d.loginOk;
     };
 
-    async function callAI(mode) {
-      $("output").textContent = T[lang].wait;
-      try {
-        const res = await fetch(API, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            mode,
-            lang,
-            code: localStorage.getItem("course_code") || "",
-            level: $("level").value,
-            grade: Number($("grade").value) || undefined,
-            topic: $("topic").value || "Present Simple",
-            answer: $("answer").value,
-            task: lastTask
-          })
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          $("output").textContent = data.error || ("Ошибка " + res.status);
-          return;
-        }
-        if (mode === "lesson") lastTask = data.text || "";
-        $("output").textContent = data.text || "";
-      } catch (err) {
-        $("output").textContent = err.message;
-      }
-    }
+    $("openPolicy").onclick = e => {
+      e.preventDefault();
+      $("policyModal").classList.add("open");
+    };
+    $("closePolicy").onclick = () => $("policyModal").classList.remove("open");
+    document.querySelectorAll(".backdrop").forEach(b => {
+      b.addEventListener("click", e => {
+        if (e.target === b) b.classList.remove("open");
+      });
+    });
 
-    $("btnGen").onclick = () => callAI("lesson");
-    $("btnCheck").onclick = () => callAI("check");
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) en.target.classList.add("in");
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-    renderUI();
+    applyLang();
   </script>
 </body>
 </html>
