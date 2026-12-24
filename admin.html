@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LS Academy — Админка доступов</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #071022; color: #f8fafc; font-family: system-ui, sans-serif; }
+    .top { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    input, button { padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.3); font: inherit; }
+    input { background: #0f1b33; color: #fff; min-width: 240px; }
+    button { background: #f5c85b; color: #0b1426; font-weight: 700; cursor: pointer; border: 0; }
+    button.sec { background: #1e293b; color: #e2e8f0; }
+    button.danger { background: #991b1b; color: #fee2e2; }
+    .card { background: #0f1b33; border: 1px solid rgba(148,163,184,0.25); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+    .card.alert { border-color: #ef4444; background: rgba(153, 27, 27, 0.28); }
+    .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <input id="adminKey" type="password" placeholder="ADMIN_KEY воркера">
+    <button id="loadBtn">Загрузить учеников</button>
+  </div>
+  <div id="list"></div>
+  <script>
+    const WORKER = "https://" + ["english-course", "aakauntov85", "workers", "dev"].join(".");
+    const $ = id => document.getElementById(id);
+
+    async function loadUsers() {
+      const res = await fetch(WORKER + "/admin/users", {
+        headers: { "X-Admin-Key": $("adminKey").value.trim() }
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        $("list").textContent = data.error || "Ошибка доступа";
+        return;
+      }
+      if (!data.users.length) {
+        $("list").textContent = "Пока нет ни одного входа.";
+        return;
+      }
+      $("list").innerHTML = data.users.map(u => {
+        const dt = u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString("ru-RU") : "—";
+        const devs = (u.devices || []).map(d => `${d.label} (${d.city})`).join(", ") || "нет устройств";
+        return (
+          `<div class="card${u.suspiciousCities24h ? " alert" : ""}">` +
+            `<b>${u.name || "Без имени"} · ${u.code}</b>` +
+            (u.suspiciousCities24h ? ` <span style="color:#fca5a5">· 2+ города за 24 ч</span>` : "") +
+            (u.blocked ? ` <span style="color:#f87171">· ЗАБЛОКИРОВАН</span>` : "") +
+            `<div>Устройства (${u.devices.length}/2): ${devs}</div>` +
+            `<div>Последний вход: ${u.lastCity} · ${dt}</div>` +
+            `<div class="btns">` +
+              `<button class="sec" onclick="act('${u.code}','reset_devices')">Сбросить устройства</button>` +
+              `<button class="sec" onclick="act('${u.code}','kill_sessions')">Завершить все сессии</button>` +
+              `<button class="danger" onclick="act('${u.code}','${u.blocked ? "unblock" : "block"}')">${u.blocked ? "Разблокировать" : "Заблокировать аккаунт"}</button>` +
+            `</div>` +
+          `</div>`
+        );
+      }).join("");
+    }
+
+    async function act(code, action) {
+      await fetch(WORKER + "/admin/action", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Admin-Key": $("adminKey").value.trim()
+        },
+        body: JSON.stringify({ code, action })
+      });
+      loadUsers();
+    }
+
+    $("loadBtn").onclick = loadUsers;
+  </script>
+</body>
+</html>
