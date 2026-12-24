@@ -134,7 +134,7 @@
       grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
       align-items: center;
       gap: 36px;
-      min-height: calc(100vh - 150px);
+      min-height: calc(100vh - 260px);
       padding-top: 12px;
     }
     .hero-left { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
@@ -200,8 +200,71 @@
     }
     .namecard b { display: block; font-size: 13.5px; color: var(--gold); }
     .namecard span { font-size: 11.5px; color: #cbd5e1; }
+    .prog-bar {
+      margin-top: 22px;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    .prog-title {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .prog-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .prog-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .prog-card:hover { border-color: rgba(245, 200, 91, 0.55); }
+    .prog-card.active {
+      border-color: var(--gold);
+      background: rgba(245, 200, 91, 0.08);
+    }
+    .prog-left { display: flex; align-items: center; gap: 11px; }
+    .prog-ico {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      border-radius: 10px;
+      background: rgba(37, 99, 235, 0.18);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+    .prog-arrow { color: var(--muted); font-size: 18px; line-height: 1; }
+    .prog-check {
+      position: absolute;
+      top: 7px;
+      right: 10px;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--gold);
+      display: none;
+    }
+    .prog-card.active .prog-check { display: block; }
     #appView { display: none; padding-top: 16px; }
-    body.in-app #heroView, body.in-app #subLinks { display: none; }
+    body.in-app #heroView, body.in-app #subLinks, body.in-app #progBar { display: none; }
     body.in-app #appView { display: block; }
     .app-grid { display: grid; grid-template-columns: 350px minmax(0, 1fr); gap: 18px; align-items: start; }
     .card {
@@ -266,8 +329,12 @@
     .err-line { font-size: 12.5px; color: #fca5a5; min-height: 16px; }
     @media (max-width: 880px) {
       .hero, .app-grid { grid-template-columns: 1fr; }
+      .prog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .photo-frame { width: 100%; height: 340px; }
       .mini-card { display: none; }
+    }
+    @media (max-width: 520px) {
+      .prog-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -319,6 +386,11 @@
           <span id="teacherRole"></span>
         </div>
       </div>
+    </section>
+
+    <section id="progBar" class="prog-bar">
+      <h2 class="prog-title" id="progTitle"></h2>
+      <div class="prog-grid" id="progGrid"></div>
     </section>
 
     <section id="appView">
@@ -407,6 +479,8 @@
         mini: "Занятия в LS Academy",
         tName: "Ляззат Серикбаевна",
         tRole: "Академический руководитель",
+        progTitle: "Выберите программу",
+        progs: ["Английский для взрослых", "Английский для подростков", "Английский для детей", "Подготовка к IELTS"],
         outEmpty: "Выберите уровень, тему и нажмите «Сгенерировать урок».",
         wait: "ИИ готовит ответ..."
       },
@@ -428,6 +502,8 @@
         mini: "LS Academy сабақтары",
         tName: "Ляззат Серикбаевна",
         tRole: "Академиялық жетекші",
+        progTitle: "Бағдарламаны таңдаңыз",
+        progs: ["Ересектерге арналған ағылшын", "Жасөспірімдерге арналған ағылшын", "Балаларға арналған ағылшын", "IELTS-ке дайындық"],
         outEmpty: "Деңгей мен тақырыпты таңдап, сабақты бастаңыз.",
         wait: "ЖИ жауап дайындап жатыр..."
       }
@@ -435,6 +511,7 @@
 
     let lang = "ru";
     let lastTask = "";
+    let activeProg = 0;
     const $ = id => document.getElementById(id);
 
     function openApp(presetLevel, presetTopic) {
@@ -445,6 +522,22 @@
       const name = localStorage.getItem("ls_name") || "";
       const code = localStorage.getItem("course_code") || "";
       $("studentBadge").textContent = [name, code].filter(Boolean).join(" · ");
+    }
+
+    function openByProgram(idx) {
+      if (idx === 0) {
+        $("grade").value = "0";
+        openApp("A2", "General English");
+      } else if (idx === 1) {
+        $("grade").value = "8";
+        openApp("A2", "Teen English");
+      } else if (idx === 2) {
+        $("grade").value = "4";
+        openApp("A1", "Kids English");
+      } else {
+        $("grade").value = "0";
+        openApp("B1", "IELTS Speaking Part 1");
+      }
     }
 
     function renderUI() {
@@ -467,23 +560,19 @@
         btn.onclick = () => {
           const idx = Number(btn.dataset.eng);
           $("engDd").classList.remove("open");
-          if (idx === 0) {
-            $("grade").value = "0";
-            openApp("A2", "General English");
-          } else if (idx === 1) {
-            $("grade").value = "8";
-            openApp("A2", "Teen English");
-          } else {
-            $("grade").value = "4";
-            openApp("A1", "Kids English");
-          }
+          activeProg = idx;
+          renderUI();
+          openByProgram(idx);
         };
       });
       $("topLinks").querySelectorAll("[data-nav]").forEach(a => {
         a.onclick = () => {
           $("engDd").classList.remove("open");
-          if (Number(a.dataset.nav) === 1) openApp("B1", "IELTS Speaking Part 1");
-          else {
+          if (Number(a.dataset.nav) === 1) {
+            activeProg = 3;
+            renderUI();
+            openByProgram(3);
+          } else {
             $("grade").value = "5";
             openApp("A2", "School English");
           }
@@ -504,6 +593,26 @@
       $("miniCap").textContent = c.mini;
       $("teacherName").textContent = c.tName;
       $("teacherRole").textContent = c.tRole;
+
+      const icons = ["👤", "🎓", "😊", "📄"];
+      $("progTitle").textContent = c.progTitle;
+      $("progGrid").innerHTML = c.progs.map((label, idx) =>
+        `<button type="button" class="prog-card${idx === activeProg ? " active" : ""}" data-prog="${idx}">` +
+          `<span class="prog-check">✓</span>` +
+          `<span class="prog-left"><span class="prog-ico">${icons.at(idx)}</span><span>${label}</span></span>` +
+          `<span class="prog-arrow">›</span>` +
+        `</button>`
+      ).join("");
+      $("progGrid").querySelectorAll("[data-prog]").forEach(card => {
+        card.onclick = () => {
+          const idx = Number(card.dataset.prog);
+          const already = idx === activeProg;
+          activeProg = idx;
+          renderUI();
+          if (already) openByProgram(idx);
+        };
+      });
+
       if (!lastTask) $("output").textContent = c.outEmpty;
     }
 
@@ -524,9 +633,9 @@
       document.body.classList.remove("in-app");
       $("btnBack").style.display = "none";
     };
-    $("btnPickTop").onclick = () => openApp();
-    $("btnTestTop").onclick = () => openApp();
-    $("btnProgram").onclick = () => openApp();
+    $("btnPickTop").onclick = () => openByProgram(activeProg);
+    $("btnTestTop").onclick = () => openByProgram(activeProg);
+    $("btnProgram").onclick = () => openByProgram(activeProg);
     $("btnApply").onclick = () => window.open(WA, "_blank", "noopener,noreferrer");
     $("btnLogin").onclick = () => $("loginModal").classList.add("open");
     $("mClose").onclick = () => $("loginModal").classList.remove("open");
@@ -557,7 +666,7 @@
       localStorage.setItem("ls_name", full);
       localStorage.setItem("course_code", code);
       $("loginModal").classList.remove("open");
-      openApp();
+      openByProgram(activeProg);
     };
 
     async function callAI(mode) {
