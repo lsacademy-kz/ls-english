@@ -1339,5 +1339,62 @@
 
     applyLang();
   </script>
+  <script src="ls-device-guard.js?v=1"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("loginForm");
+      const codeInput = document.getElementById("lCode");
+      const nameInput = document.getElementById("lName");
+      const errEl = document.getElementById("lErr");
+      const okEl = document.getElementById("lStatus");
+      if (!form || !codeInput) return;
+
+      const passWrap = document.createElement("div");
+      passWrap.innerHTML =
+        '<label for="lPass">Пароль (при первом входе задаёт новый)</label>' +
+        '<input id="lPass" type="password" placeholder="Минимум 6 символов">';
+      codeInput.parentElement.after(passWrap);
+
+      const changeBox = document.createElement("div");
+      changeBox.style.cssText = "display:grid;gap:8px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.22)";
+      changeBox.innerHTML =
+        '<label for="lNewPass">Сменить пароль (завершит другие сессии)</label>' +
+        '<input id="lNewPass" type="password" placeholder="Новый пароль от 6 символов">' +
+        '<button type="button" class="btn btn-dark btn-sm" id="lChangeBtn">Сменить пароль</button>';
+      form.appendChild(changeBox);
+
+      form.onsubmit = async function (e) {
+        e.preventDefault();
+        errEl.textContent = "";
+        okEl.textContent = "";
+        const name = (nameInput ? nameInput.value : "").trim();
+        const code = codeInput.value.trim().toUpperCase();
+        const password = document.getElementById("lPass").value;
+        if (!name || !code) {
+          errEl.textContent = "Введите имя и код доступа.";
+          return;
+        }
+        try {
+          const res = await window.LSAGuard.loginWithGuard({ code, name, password });
+          okEl.textContent = "Вход выполнен · устройств: " + res.deviceCount + "/" + res.maxDevices + " (" + res.city + ")";
+        } catch (err) {
+          errEl.textContent = err.message;
+        }
+      };
+
+      document.getElementById("lChangeBtn").onclick = async function () {
+        errEl.textContent = "";
+        okEl.textContent = "";
+        try {
+          await window.LSAGuard.changeOwnPassword(document.getElementById("lNewPass").value);
+          document.getElementById("lNewPass").value = "";
+          okEl.textContent = "Пароль обновлён, остальные сессии завершены.";
+        } catch (err) {
+          errEl.textContent = err.message;
+        }
+      };
+    })();
+  </script>
+
 </body>
 </html>
