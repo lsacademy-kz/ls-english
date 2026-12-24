@@ -322,6 +322,81 @@
     .faq-body p { margin: 0 0 10px; }
     .faq-body p:last-child { margin-bottom: 0; }
     body.in-app #faqSec { display: none; }
+        .org-sec {
+      display: none;
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid rgba(245, 200, 91, 0.45);
+    }
+    .org-sec.open { display: block; }
+    .org-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .org-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .org-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .org-col {
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .org-col h3 {
+      margin: 0;
+      padding-bottom: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+      align-self: flex-start;
+    }
+    .org-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding-left: 10px;
+      border-left: 2px solid rgba(37, 99, 235, 0.7);
+    }
+    .org-ico {
+      font-size: 18px;
+      line-height: 1.2;
+      flex: 0 0 auto;
+    }
+    .org-item b {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+      color: var(--gold);
+    }
+    .org-item p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    body.in-app #orgSec { display: none; }
+    @media (max-width: 880px) {
+      .org-grid { grid-template-columns: 1fr; }
+    }
+
 #appView { display: none; padding-top: 16px; }
     body.in-app #heroView, body.in-app #subLinks, body.in-app #progBar { display: none; }
     body.in-app #appView { display: block; }
@@ -452,7 +527,27 @@
       <div class="prog-grid" id="progGrid"></div>
     </section>
 
-       <section id="faqSec" class="faq-sec">
+      
+             <section id="orgSec" class="org-sec">
+      <div class="org-head">
+        <h2 id="orgTitle"></h2>
+        <button type="button" class="btn btn-dark btn-sm" id="orgClose">×</button>
+      </div>
+      <div class="org-grid" id="orgGrid"></div>
+    </section>
+    <section id="orgSec" class="org-sec">
+      <div class="org-head">
+        <h2 id="orgTitle"></h2>
+        <button type="button" class="btn btn-dark btn-sm" id="orgClose">×</button>
+      </div>
+      <div class="org-grid" id="orgGrid"></div>
+    </section>
+
+    <section id="faqSec" class="faq-sec">
+      <h2 class="faq-title" id="faqTitle"></h2>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+
       <h2 class="faq-title" id="faqTitle"></h2>
       <div class="faq-list" id="faqList"></div>
     </section>
