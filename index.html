@@ -51,23 +51,23 @@
     }
     .brand-name { font-size: 18px; font-weight: 800; line-height: 1.15; }
     .brand-sub { font-size: 12px; color: var(--muted); }
-    .links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; }
+    .links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; align-items: center; }
     .links a { color: #e2e8f0; text-decoration: none; cursor: pointer; font-weight: 600; }
-        .dd { position: relative; display: inline-flex; align-items: center; }
+    .dd { position: relative; display: inline-flex; align-items: center; }
     .dd-menu {
       position: absolute;
       top: calc(100% + 10px);
       left: 0;
-      min-width: 245px;
+      min-width: 250px;
       padding: 6px;
       border-radius: 14px;
       background: var(--card);
       border: 1px solid var(--line);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
       display: none;
       flex-direction: column;
       gap: 2px;
-      z-index: 40;
+      z-index: 60;
     }
     .dd.open .dd-menu { display: flex; }
     .dd-menu button {
@@ -87,7 +87,6 @@
       background: rgba(245, 200, 91, 0.14);
       color: var(--gold);
     }
-
     .sublinks {
       display: flex;
       justify-content: center;
@@ -247,7 +246,7 @@
       padding: 20px;
       background: rgba(3, 8, 20, 0.8);
       backdrop-filter: blur(6px);
-      z-index: 50;
+      z-index: 70;
     }
     .backdrop.open { display: flex; }
     .modal {
@@ -309,8 +308,7 @@
       </div>
       <div class="hero-right">
         <div class="photo-frame">
-                   <img src="teacher.jpg.png" alt="LS Academy">
-
+          <img src="teacher.jpg.png" alt="LS Academy">
         </div>
         <div class="mini-card">
           <b>LS ACADEMY</b>
@@ -393,6 +391,7 @@
     const T = {
       ru: {
         nav: ["Английский язык", "Подготовка к IELTS", "Школьный курс 3–11"],
+        engMenu: ["Английский для взрослых", "Английский для подростков", "Английский для детей"],
         subnav: ["Программа обучения", "Онлайн-платформа", "Организация обучения", "Преподаватели", "Отзывы", "Стоимость", "Вопросы и ответы"],
         pickTop: "Подобрать курс",
         testTop: "Онлайн-тест",
@@ -413,6 +412,7 @@
       },
       kk: {
         nav: ["Ағылшын тілі", "IELTS-ке дайындық", "Мектеп курсы 3–11"],
+        engMenu: ["Ересектерге арналған ағылшын", "Жасөспірімдерге арналған ағылшын", "Балаларға арналған ағылшын"],
         subnav: ["Оқу бағдарламасы", "Онлайн-платформа", "Оқуды ұйымдастыру", "Мұғалімдер", "Пікірлер", "Құны", "Сұрақ-жауап"],
         pickTop: "Курс таңдау",
         testTop: "Онлайн-тест",
@@ -449,20 +449,48 @@
 
     function renderUI() {
       const c = T[lang];
-      $("topLinks").innerHTML = c.nav.map((x, i) => `<a data-nav="${i}">${x}</a>`).join("");
-      $("subLinks").innerHTML = c.subnav.map(x => `<a href="${WA}" target="_blank" rel="noopener noreferrer">${x}</a>`).join("");
-      $("topLinks").querySelectorAll("a").forEach(a => {
-        a.onclick = () => {
-          const i = Number(a.dataset.nav);
-          if (i === 1) openApp("B1", "IELTS Speaking Part 1");
-          else if (i === 2) {
-            $("grade").value = "5";
-            openApp("A2", "School English");
+      $("topLinks").innerHTML =
+        `<div class="dd" id="engDd">` +
+          `<a id="engToggle">${c.nav.at(0)} ▾</a>` +
+          `<div class="dd-menu">` +
+            c.engMenu.map((label, idx) => `<button type="button" data-eng="${idx}">${label}</button>`).join("") +
+          `</div>` +
+        `</div>` +
+        `<a data-nav="1">${c.nav.at(1)}</a>` +
+        `<a data-nav="2">${c.nav.at(2)}</a>`;
+
+      $("engToggle").onclick = e => {
+        e.stopPropagation();
+        $("engDd").classList.toggle("open");
+      };
+      $("topLinks").querySelectorAll("[data-eng]").forEach(btn => {
+        btn.onclick = () => {
+          const idx = Number(btn.dataset.eng);
+          $("engDd").classList.remove("open");
+          if (idx === 0) {
+            $("grade").value = "0";
+            openApp("A2", "General English");
+          } else if (idx === 1) {
+            $("grade").value = "8";
+            openApp("A2", "Teen English");
           } else {
-            openApp("A1", "Present Simple");
+            $("grade").value = "4";
+            openApp("A1", "Kids English");
           }
         };
       });
+      $("topLinks").querySelectorAll("[data-nav]").forEach(a => {
+        a.onclick = () => {
+          $("engDd").classList.remove("open");
+          if (Number(a.dataset.nav) === 1) openApp("B1", "IELTS Speaking Part 1");
+          else {
+            $("grade").value = "5";
+            openApp("A2", "School English");
+          }
+        };
+      });
+
+      $("subLinks").innerHTML = c.subnav.map(x => `<a href="${WA}" target="_blank" rel="noopener noreferrer">${x}</a>`).join("");
       $("btnPickTop").textContent = c.pickTop;
       $("btnTestTop").textContent = c.testTop;
       $("btnLogin").textContent = c.login;
@@ -470,7 +498,7 @@
       $("heroBadge").textContent = c.badge;
       $("heroTitle").innerHTML = `${c.titleTop} <span>${c.titleAccent}</span>`;
       $("heroSub").textContent = c.sub;
-      $("heroStats").innerHTML = c.stats.map(s => `<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+      $("heroStats").innerHTML = c.stats.map(s => `<div class="stat"><b>${s.at(0)}</b><span>${s.at(1)}</span></div>`).join("");
       $("btnApply").textContent = c.apply;
       $("btnProgram").textContent = c.program;
       $("miniCap").textContent = c.mini;
@@ -478,6 +506,11 @@
       $("teacherRole").textContent = c.tRole;
       if (!lastTask) $("output").textContent = c.outEmpty;
     }
+
+    document.addEventListener("click", () => {
+      const dd = $("engDd");
+      if (dd) dd.classList.remove("open");
+    });
 
     document.querySelectorAll("[data-lang]").forEach(b => {
       b.onclick = () => {
@@ -504,13 +537,13 @@
         $("codeStatus").textContent = "";
         return;
       }
-      const end = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      const end = Date.UTC(Number(m.at(1)), Number(m.at(2)) - 1, Number(m.at(3)));
       const now = new Date();
       const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
       const left = Math.round((end - today) / 86400000);
       $("codeStatus").textContent = left < 0
         ? "Срок кода истёк"
-        : `Осталось дней: ${left} (до ${m[3]}.${m[2]}.${m[1]})`;
+        : `Осталось дней: ${left} (до ${m.at(3)}.${m.at(2)}.${m.at(1)})`;
     };
 
     $("loginForm").onsubmit = e => {
