@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LS Academy — by Lyazzat Serikbayevna</title>
+  <style>
+    :root {
+      --bg: #071022;
+      --card: #0f1b33;
+      --line: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f5c85b;
+      --blue: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 24px 48px; }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 900;
+      font-size: 19px;
+      display: grid;
+      place-items: center;
+    }
+    .brand-name { font-size: 19px; font-weight: 800; line-height: 1.15; }
+    .brand-sub { font-size: 12.5px; color: var(--muted); }
+    .links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; }
+    .links a { color: #cbd5e1; text-decoration: none; cursor: pointer; }
+    .right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pills {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    .pills button {
+      border: 0;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pills button.active { background: var(--blue); color: #fff; }
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-gold { background: var(--gold); color: #0b1426; }
+    .btn-dark { background: var(--card); color: var(--text); border: 1px solid var(--line); }
+    .btn-ghost { background: transparent; color: #cbd5e1; padding: 8px 12px; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: center;
+      gap: 36px;
+      min-height: calc(100vh - 120px);
+    }
+    .hero-left { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .title { margin: 0; font-size: clamp(34px, 4.5vw, 54px); line-height: 1.08; font-weight: 900; }
+    .title span { display: block; color: var(--gold); }
+    .sub { margin: 0; font-size: 15px; line-height: 1.55; color: #cbd5e1; max-width: 520px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 480px; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .stat b { display: block; font-size: 20px; color: var(--gold); }
+    .stat span { font-size: 12px; color: var(--muted); }
+    .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+    .ielts-box {
+      display: none;
+      width: 100%;
+      max-width: 500px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid rgba(245, 200, 91, 0.42);
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+    .ielts-box.open { display: block; }
+    .hero-right { position: relative; display: flex; justify-content: flex-end; }
+    .photo-frame {
+      width: 88%;
+      height: 420px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      transform: scale(1.22);
+      transform-origin: center top;
+      display: block;
+    }
+    .namecard {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(7, 16, 34, 0.92);
+      border: 1px solid var(--line);
+    }
+    .namecard b { display: block; font-size: 13.5px; color: var(--gold); }
+    .namecard span { font-size: 11.5px; color: #cbd5e1; }
+    #appView { display: none; }
+    body.in-app #heroView { display: none; }
+    body.in-app #appView { display: block; }
+    .app-grid { display: grid; grid-template-columns: 350px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    #output {
+      min-height: 240px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      line-height: 1.65;
+      font-size: 15px;
+      white-space: pre-wrap;
+    }
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(3, 8, 20, 0.8);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; }
+    .modal-head h3 { margin: 0; font-size: 19px; }
+    .info-line { font-size: 12.5px; color: var(--gold); min-height: 16px; }
+    .err-line { font-size: 12.5px; color: #fca5a5; min-height: 16px; }
+    @media (max-width: 880px) {
+      .hero, .app-grid { grid-template-columns: 1fr; }
+      .photo-frame { width: 100%; height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="#top">
+        <div class="logo">LS</div>
+        <div>
+          <div class="brand-name">LS Academy</div>
+          <div class="brand-sub">by Lyazzat Serikbayevna</div>
+        </div>
+      </a>
+      <nav class="links" id="topLinks"></nav>
+      <div class="right">
+        <div class="pills">
+          <button type="button" data-lang="ru" class="active">Рус</button>
+          <button type="button" data-lang="kk">Қаз</button>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btnLogin">Войти</button>
+        <button type="button" class="btn btn-dark" id="btnBack" style="display:none">← На главную</button>
+      </div>
+    </header>
+
+    <section id="heroView" class="hero">
+      <div class="hero-left">
+        <div class="pills">
+          <button type="button" data-track="en" class="active" id="tabEn">Английский 365</button>
+          <button type="button" data-track="ielts" id="tabIelts">IELTS</button>
+        </div>
+        <div class="ielts-box" id="ieltsBox"></div>
+        <h1 class="title" id="heroTitle"></h1>
+        <p class="sub" id="heroSub"></p>
+        <div class="stats" id="heroStats"></div>
+        <div class="ctas">
+          <button type="button" class="btn btn-gold" id="btnStart"></button>
+          <button type="button" class="btn btn-gold" id="btnTrial"></button>
+          <button type="button" class="btn btn-dark" id="btnBook"></button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="photo-frame">
+          <img src="teacher.jpg" alt="Lyazzat Serikbayevna">
+        </div>
+        <div class="namecard">
+          <b>Lyazzat Serikbayevna</b>
+          <span id="roleText">Основатель LS Academy</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="appView">
+      <div class="app-grid">
+        <div class="card">
+          <div class="info-line" id="studentBadge"></div>
+          <div class="row2">
+            <div>
+              <label for="level" id="lblLevel">Уровень</label>
+              <select id="level">
+                <option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option>
+              </select>
+            </div>
+            <div>
+              <label for="grade" id="lblGrade">Класс (3–11)</label>
+              <select id="grade">
+                <option value="0">—</option>
+                <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                <option value="6">6</option><option value="7">7</option><option value="8">8</option>
+                <option value="9">9</option><option value="10">10</option><option value="11">11</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="topic" id="lblTopic">Тема урока или цель</label>
+            <input id="topic" placeholder="Present Simple / IELTS Speaking Part 1">
+          </div>
+          <button type="button" class="btn btn-gold" id="btnGen">Сгенерировать урок</button>
+        </div>
+        <div class="card">
+          <div id="output"></div>
+          <div>
+            <label for="answer" id="lblAns">Ваш ответ</label>
+            <textarea id="answer" rows="3"></textarea>
+          </div>
+          <button type="button" class="btn btn-gold" id="btnCheck">Проверить ответ с ИИ</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="backdrop" id="loginModal">
+    <form class="modal" id="loginForm">
+      <div class="modal-head">
+        <h3 id="mTitle">Вход</h3>
+        <button type="button" class="btn btn-dark" id="mClose">×</button>
+      </div>
+      <div><label for="inLast" id="lblLast">Фамилия</label><input id="inLast"></div>
+      <div><label for="inFirst" id="lblFirst">Имя</label><input id="inFirst"></div>
+      <div><label for="inCode" id="lblCode">Код доступа</label><input id="inCode" placeholder="20270118-BE1A1D8E"></div>
+      <div class="info-line" id="codeStatus"></div>
+      <div class="err-line" id="loginErr"></div>
+      <button type="submit" class="btn btn-gold" id="mSubmit">Войти</button>
+    </form>
+  </div>
+
+  <script>
+    const API = "https://workers.dev";
+    const WA = "https://wa.me";
+    const T = {
+      ru: {
+        nav: ["Курсы", "Уровни", "Контакты"],
+        login: "Войти",
+        back: "← На главную",
+        enTab: "Английский 365",
+        titleTop: "Английский онлайн",
+        titleAccent: "в LS Academy",
+        sub: "Разговорная практика, словарь и грамматика на русском и казахском языках с ИИ-тренажёром.",
+        stats: [["365", "дней программы"], ["3–11", "классы и взрослые"], ["до 9.0", "шкала IELTS (C2)"]],
+        start: "Узнать свой уровень →",
+        trial: "Пробный урок",
+        book: "Записаться на урок →",
+        role: "Основатель LS Academy",
+        ielts: "Рекомендуемый старт: от B1 (оптимально B2). Максимум шкалы IELTS — 9.0 (C2).",
+        outEmpty: "Выберите уровень, тему и нажмите «Сгенерировать урок».",
+        wait: "ИИ готовит ответ..."
+      },
+      kk: {
+        nav: ["Курстар", "Деңгейлер", "Байланыс"],
+        login: "Кіру",
+        back: "← Басты бетке",
+        enTab: "Ағылшын 365",
+        titleTop: "Ағылшын тілі онлайн",
+        titleAccent: "LS Academy-де",
+        sub: "ЖИ-тренажермен қазақ және орыс тілдерінде сөйлеу, сөздік және грамматика тәжірибесі.",
+        stats: [["365", "күн бағдарлама"], ["3–11", "сыныптар мен ересектер"], ["9.0 дейін", "IELTS шкаласы (C2)"]],
+        start: "Деңгейімді білу →",
+        trial: "Сынақ сабақ",
+        book: "Сабаққа жазылу →",
+        role: "LS Academy негізін қалаушы",
+        ielts: "Ұсынылатын бастау: B1-ден (оңтайлысы B2). IELTS максимумы — 9.0 (C2).",
+        outEmpty: "Деңгей мен тақырыпты таңдап, сабақты бастаңыз.",
+        wait: "ЖИ жауап дайындап жатыр..."
+      }
+    };
+
+    let lang = "ru", track = "en", lastTask = "";
+    const $ = id => document.getElementById(id);
+
+    function renderUI() {
+      const c = T[lang];
+      $("topLinks").innerHTML = c.nav.map(x => `<a onclick="window.open('${WA}','_blank')">${x}</a>`).join("");
+      $("btnLogin").textContent = c.login;
+      $("btnBack").textContent = c.back;
+      $("tabEn").textContent = c.enTab;
+      $("heroTitle").innerHTML = `${c.titleTop} <span>${c.titleAccent}</span>`;
+      $("heroSub").textContent = c.sub;
+      $("heroStats").innerHTML = c.stats.map(s => `<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+      $("btnStart").textContent = c.start;
+      $("btnTrial").textContent = c.trial;
+      $("btnBook").textContent = c.book;
+      $("roleText").textContent = c.role;
+      $("ieltsBox").textContent = c.ielts;
+      $("ieltsBox").classList.toggle("open", track === "ielts");
+      if (!lastTask) $("output").textContent = c.outEmpty;
+    }
+
+    function openApp() {
+      document.body.classList.add("in-app");
+      $("btnBack").style.display = "inline-block";
+      const name = localStorage.getItem("ls_name") || "";
+      const code = localStorage.getItem("course_code") || "";
+      $("studentBadge").textContent = [name, code].filter(Boolean).join(" · ");
+    }
+
+    document.querySelectorAll("[data-lang]").forEach(b => {
+      b.onclick = () => {
+        lang = b.dataset.lang;
+        document.querySelectorAll("[data-lang]").forEach(x => x.classList.toggle("active", x === b));
+        renderUI();
+      };
+    });
+    document.querySelectorAll("[data-track]").forEach(b => {
+      b.onclick = () => {
+        track = b.dataset.track;
+        document.querySelectorAll("[data-track]").forEach(x => x.classList.toggle("active", x === b));
+        if (track === "ielts" && ($("level").value === "A1" || $("level").value === "A2")) $("level").value = "B1";
+        renderUI();
+      };
+    });
+
+    $("btnBack").onclick = () => {
+      document.body.classList.remove("in-app");
+      $("btnBack").style.display = "none";
+    };
+    $("btnStart").onclick = openApp;
+    $("btnTrial").onclick = () => window.open(WA, "_blank");
+    $("btnBook").onclick = () => window.open(WA, "_blank");
+    $("btnLogin").onclick = () => $("loginModal").classList.add("open");
+    $("mClose").onclick = () => $("loginModal").classList.remove("open");
+
+    $("inCode").oninput = () => {
+      const m = $("inCode").value.trim().match(/^(\d{4})(\d{2})(\d{2})-/);
+      if (!m) { $("codeStatus").textContent = ""; return; }
+      const end = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+      const now = new Date();
+      const left = Math.round((end - Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())) / 86400000);
+      $("codeStatus").textContent = left < 0 ? "Срок кода истёк" : `Осталось дней: ${left} (до ${m[3]}.${m[2]}.${m[1]})`;
+    };
+
+    $("loginForm").onsubmit = e => {
+      e.preventDefault();
+      const full = [$("inLast").value.trim(), $("inFirst").value.trim()].filter(Boolean).join(" ");
+      const code = $("inCode").value.trim().toUpperCase();
+      if (!full || !code) { $("loginErr").textContent = "Заполните фамилию, имя и код."; return; }
+      localStorage.setItem("ls_name", full);
+      localStorage.setItem("course_code", code);
+      $("loginModal").classList.remove("open");
+      openApp();
+    };
+
+    async function callAI(mode) {
+      $("output").textContent = T[lang].wait;
+      try {
+        const res = await fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode,
+            lang,
+            code: localStorage.getItem("course_code") || "",
+            level: $("level").value,
+            grade: Number($("grade").value) || undefined,
+            topic: $("topic").value || (track === "ielts" ? "IELTS Speaking Part 1" : "Present Simple"),
+            answer: $("answer").value,
+            task: lastTask
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) { $("output").textContent = data.error || ("Ошибка " + res.status); return; }
+        if (mode === "lesson") lastTask = data.text || "";
+        $("output").textContent = data.text || "";
+      } catch (err) {
+        $("output").textContent = err.message;
+      }
+    }
+    $("btnGen").onclick = () => callAI("lesson");
+    $("btnCheck").onclick = () => callAI("check");
+
+    renderUI();
+  </script>
+</body>
+</html>
