@@ -1466,7 +1466,7 @@
           }
           el("loginModal").classList.remove("open");
           el("studyBadge").textContent = [name, code].filter(Boolean).join(" · ");
-          el("studyModal").classList.add("open");
+          window.location.href = "cabinet.html";
         };
         loginForm.appendChild(openBtn);
       }
