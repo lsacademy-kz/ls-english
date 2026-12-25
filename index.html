@@ -1396,5 +1396,123 @@
     })();
   </script>
 
+  <div class="backdrop" id="studyModal">
+    <div class="modal" style="max-width:760px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <h3 style="margin:0;font-size:19px">Кабинет ученика · ИИ-урок</h3>
+        <button type="button" class="btn btn-dark btn-sm" id="closeStudy">×</button>
+      </div>
+      <div id="studyBadge" class="msg-ok"></div>
+      <div class="grid-3">
+        <div>
+          <label for="stLevel">Уровень</label>
+          <select id="stLevel">
+            <option>A1</option>
+            <option>A2</option>
+            <option>B1</option>
+            <option>B2</option>
+            <option>C1</option>
+          </select>
+        </div>
+        <div>
+          <label for="stGrade">Класс (3–11)</label>
+          <select id="stGrade">
+            <option value="0">—</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+          </select>
+        </div>
+        <div>
+          <label for="stTopic">Тема урока</label>
+          <input id="stTopic" type="text" placeholder="Present Simple">
+        </div>
+      </div>
+      <button type="button" class="btn btn-gold" id="stGenBtn">Сгенерировать урок</button>
+      <div id="stOut" style="min-height:160px;max-height:280px;overflow-y:auto;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);white-space:pre-wrap;font-size:14.5px">Выберите уровень, тему и нажмите «Сгенерировать урок».</div>
+      <div>
+        <label for="stAns">Ваш ответ</label>
+        <textarea id="stAns" rows="3" placeholder="Напишите ответ на английском..."></textarea>
+      </div>
+      <button type="button" class="btn btn-blue" id="stCheckBtn">Проверить ответ с ИИ</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const API = "https://" + ["english-course", "aakauntov85", "workers", "dev"].join(".");
+      const el = id => document.getElementById(id);
+      let currentTask = "";
+
+      const loginForm = el("loginForm");
+      if (loginForm && !el("openStudyBtn")) {
+        const openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.id = "openStudyBtn";
+        openBtn.className = "btn btn-blue btn-sm";
+        openBtn.textContent = "Открыть ИИ-урок";
+        openBtn.onclick = () => {
+          const code = localStorage.getItem("course_code") || "";
+          const name = localStorage.getItem("ls_name") || "";
+          if (!code || !localStorage.getItem("lsa_session_id")) {
+            el("lErr").textContent = "Сначала выполните вход по коду и паролю.";
+            return;
+          }
+          el("loginModal").classList.remove("open");
+          el("studyBadge").textContent = [name, code].filter(Boolean).join(" · ");
+          el("studyModal").classList.add("open");
+        };
+        loginForm.appendChild(openBtn);
+      }
+
+      el("closeStudy").onclick = () => el("studyModal").classList.remove("open");
+      el("studyModal").addEventListener("click", e => {
+        if (e.target === el("studyModal")) el("studyModal").classList.remove("open");
+      });
+
+      async function runLesson(mode) {
+        const code = localStorage.getItem("course_code") || "";
+        if (!code || !localStorage.getItem("lsa_session_id")) {
+          el("stOut").textContent = "Сессия не активна. Войдите заново по коду и паролю.";
+          return;
+        }
+        el("stOut").textContent = "ИИ готовит ответ...";
+        try {
+          const res = await fetch(API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              mode,
+              lang: localStorage.getItem("lsa_lang") || "ru",
+              code,
+              level: el("stLevel").value,
+              grade: Number(el("stGrade").value) || undefined,
+              topic: el("stTopic").value.trim() || "Present Simple",
+              answer: el("stAns").value,
+              task: currentTask
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            el("stOut").textContent = data.error || ("Ошибка " + res.status);
+            return;
+          }
+          if (mode === "lesson") currentTask = data.text || "";
+          el("stOut").textContent = data.text || "";
+        } catch (err) {
+          el("stOut").textContent = err.message;
+        }
+      }
+
+      el("stGenBtn").onclick = () => runLesson("lesson");
+      el("stCheckBtn").onclick = () => runLesson("check");
+    })();
+  </script>
 </body>
 </html>
